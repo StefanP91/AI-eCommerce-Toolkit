@@ -50,7 +50,7 @@ export default async (request, context) => {
   const looksHtml =
     contentType.includes("text/html") ||
     contentType.includes("text/plain") ||
-    !contentType;
+    false;
 
   if (looksHtml || upstream.status >= 500) {
     const text = await upstream.text();
@@ -59,11 +59,6 @@ export default async (request, context) => {
       upstream.status >= 502 ||
       upstream.status === 503
     ) {
-      return loaderResponse();
-    }
-
-    if (upstream.status >= 300 && upstream.status < 400) {
-      // Should not happen after .text(), but keep safe.
       return loaderResponse();
     }
 
