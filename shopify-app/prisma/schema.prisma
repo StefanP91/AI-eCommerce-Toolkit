@@ -54,6 +54,8 @@ model ShopPlan {
   subscriptionId     String?
   subscriptionStatus String?
   trialEndsAt        DateTime?
+  /// When set (after cancel), Pro access continues until this instant, then Free.
+  proUntil           DateTime?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 

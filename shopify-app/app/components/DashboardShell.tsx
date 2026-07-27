@@ -111,7 +111,9 @@ export function DashboardShell({
               </>
             ) : (
               <p className="dashboard-plan-usage-text">
-                Bulk + unlimited AI unlocked.
+                {billing.cancelPending && billing.proUntil
+                  ? `Cancelled — Pro until ${new Date(billing.proUntil).toLocaleDateString()}`
+                  : "Bulk + unlimited AI unlocked."}
               </p>
             )}
           </div>

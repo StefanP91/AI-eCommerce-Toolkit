@@ -11,6 +11,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     app_subscription?: {
       admin_graphql_api_id?: string;
       status?: string;
+      current_period_end?: string | null;
     };
   })?.app_subscription;
 
@@ -18,6 +19,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     shop,
     subscriptionId: subscription?.admin_graphql_api_id || null,
     status: subscription?.status || null,
+    currentPeriodEnd: subscription?.current_period_end || null,
   });
 
   return new Response();

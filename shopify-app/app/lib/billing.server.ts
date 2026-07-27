@@ -21,6 +21,7 @@ type ShopPlanRow = {
   subscriptionId: string | null;
   subscriptionStatus: string | null;
   trialEndsAt: Date | null;
+  proUntil: Date | null;
 };
 
 type ShopifyAdmin = {
@@ -70,6 +71,7 @@ export async function getShopBilling(shop: string): Promise<ShopPlanRow> {
       subscriptionId: null,
       subscriptionStatus: null,
       trialEndsAt: null,
+      proUntil: null,
     },
   });
 }
@@ -79,7 +81,9 @@ async function upsertShopPlan(input: {
   plan: string;
   subscriptionId?: string | null;
   subscriptionStatus?: string | null;
+  proUntil?: Date | null;
 }) {
+  const hasProUntil = Object.prototype.hasOwnProperty.call(input, "proUntil");
   return prisma.shopPlan.upsert({
     where: { shop: input.shop },
     create: {
@@ -88,12 +92,50 @@ async function upsertShopPlan(input: {
       subscriptionId: input.subscriptionId ?? null,
       subscriptionStatus: input.subscriptionStatus ?? null,
       trialEndsAt: null,
+      proUntil: hasProUntil ? (input.proUntil ?? null) : null,
     },
     update: {
       plan: input.plan,
       subscriptionId: input.subscriptionId ?? null,
       subscriptionStatus: input.subscriptionStatus ?? null,
+      ...(hasProUntil ? { proUntil: input.proUntil ?? null } : {}),
     },
+  });
+}
+
+/** If cancelled Pro period ended, downgrade to Free. */
+export async function expireProIfNeeded(shop: string): Promise<ShopPlanRow> {
+  const billing = await getShopBilling(shop);
+  if (
+    billing.plan === "pro" &&
+    billing.proUntil &&
+    billing.proUntil.getTime() <= Date.now()
+  ) {
+    return upsertShopPlan({
+      shop,
+      plan: "free",
+      subscriptionId: billing.subscriptionId,
+      subscriptionStatus: "EXPIRED",
+      proUntil: null,
+    });
+  }
+  return billing;
+}
+
+function isCancelPending(billing: ShopPlanRow): boolean {
+  const status = (billing.subscriptionStatus || "").toUpperCase();
+  return (
+    billing.plan === "pro" &&
+    Boolean(billing.proUntil && billing.proUntil.getTime() > Date.now()) &&
+    (status === "CANCELLED" || status === "CANCELED")
+  );
+}
+
+function formatProUntilLabel(date: Date): string {
+  return date.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 }
 
@@ -118,9 +160,14 @@ export async function incrementDailyUsage(
 }
 
 export async function canUseAi(shop: string): Promise<AiAccess> {
-  const billing = await getShopBilling(shop);
+  const billing = await expireProIfNeeded(shop);
   const plan = (billing.plan === "pro" ? "pro" : "free") as ShopPlanId;
   const used = await getDailyUsage(shop);
+  const proUntil =
+    billing.proUntil && billing.proUntil.getTime() > Date.now()
+      ? billing.proUntil.toISOString()
+      : null;
+  const cancelPending = isCancelPending(billing);
 
   if (plan === "pro") {
     return {
@@ -129,6 +176,8 @@ export async function canUseAi(shop: string): Promise<AiAccess> {
       used,
       limit: null,
       subscriptionStatus: billing.subscriptionStatus,
+      proUntil,
+      cancelPending,
     };
   }
 
@@ -139,6 +188,8 @@ export async function canUseAi(shop: string): Promise<AiAccess> {
       used,
       limit: FREE_DAILY_AI_LIMIT,
       subscriptionStatus: billing.subscriptionStatus,
+      proUntil: null,
+      cancelPending: false,
       code: "quota_exceeded",
       reason: `Daily free limit reached (${used}/${FREE_DAILY_AI_LIMIT}). Upgrade to Pro for unlimited AI.`,
     };
@@ -150,6 +201,8 @@ export async function canUseAi(shop: string): Promise<AiAccess> {
     used,
     limit: FREE_DAILY_AI_LIMIT,
     subscriptionStatus: billing.subscriptionStatus,
+    proUntil: null,
+    cancelPending: false,
   };
 }
 
@@ -210,8 +263,8 @@ export async function requireProPlan(shop: string | undefined) {
 
 export async function recordAiUsageIfFree(shop: string | undefined) {
   if (!shop) return;
-  const billing = await getShopBilling(shop);
-  if (billing.plan !== "pro") {
+  const access = await canUseAi(shop);
+  if (access.plan !== "pro") {
     await incrementDailyUsage(shop);
   }
 }
@@ -339,9 +392,138 @@ export async function createProSubscription(
     plan: "free",
     subscriptionId,
     subscriptionStatus: "PENDING",
+    proUntil: null,
   });
 
   return { confirmationUrl, subscriptionId, usedDevBypass: false };
+}
+
+export async function cancelProSubscription(
+  admin: ShopifyAdmin,
+  shop: string,
+): Promise<{ proUntil: Date; message: string }> {
+  if (useDevBillingBypass()) {
+    const until = new Date();
+    until.setUTCDate(until.getUTCDate() + 30);
+    await upsertShopPlan({
+      shop,
+      plan: "pro",
+      subscriptionId: `gid://shopify/AppSubscription/dev-${shop}`,
+      subscriptionStatus: "CANCELLED",
+      proUntil: until,
+    });
+    return {
+      proUntil: until,
+      message: `Subscription cancelled. Pro stays active until ${formatProUntilLabel(until)}, then your plan changes to Free.`,
+    };
+  }
+
+  const billing = await getShopBilling(shop);
+  if (billing.plan !== "pro") {
+    throw new Error("No active Pro subscription to cancel");
+  }
+  if (isCancelPending(billing) && billing.proUntil) {
+    return {
+      proUntil: billing.proUntil,
+      message: `Subscription already cancelled. Pro stays active until ${formatProUntilLabel(billing.proUntil)}, then your plan changes to Free.`,
+    };
+  }
+
+  let subscriptionId = billing.subscriptionId;
+  if (!subscriptionId) {
+    const synced = await syncSubscriptionFromShopify(admin, shop);
+    subscriptionId = synced.subscriptionId;
+  }
+  if (!subscriptionId) {
+    throw new Error("Could not find your Shopify subscription to cancel");
+  }
+
+  const response = await admin.graphql(
+    `#graphql
+      mutation CancelProSubscription($id: ID!) {
+        appSubscriptionCancel(id: $id, prorate: false) {
+          appSubscription {
+            id
+            status
+            currentPeriodEnd
+          }
+          userErrors {
+            field
+            message
+          }
+        }
+      }`,
+    { variables: { id: subscriptionId } },
+  );
+
+  const json = await response.json();
+  const topErrors = Array.isArray(json.errors)
+    ? json.errors.map((e: { message?: string }) => e.message || "Billing error")
+    : [];
+  if (topErrors.length) {
+    throw new Error(friendlyBillingError(topErrors.join(", ")));
+  }
+
+  const payload = json.data?.appSubscriptionCancel;
+  const errors = payload?.userErrors || [];
+  if (errors.length) {
+    throw new Error(
+      friendlyBillingError(
+        errors.map((e: { message: string }) => e.message).join(", "),
+      ),
+    );
+  }
+
+  const sub = payload?.appSubscription as
+    | {
+        id?: string;
+        status?: string;
+        currentPeriodEnd?: string | null;
+      }
+    | undefined;
+
+  let proUntil: Date | null = sub?.currentPeriodEnd
+    ? new Date(sub.currentPeriodEnd)
+    : null;
+
+  if (!proUntil || Number.isNaN(proUntil.getTime())) {
+    // Fallback: query subscription period end
+    const lookup = await admin.graphql(
+      `#graphql
+        query SubscriptionPeriodEnd($id: ID!) {
+          node(id: $id) {
+            ... on AppSubscription {
+              id
+              status
+              currentPeriodEnd
+            }
+          }
+        }`,
+      { variables: { id: subscriptionId } },
+    );
+    const lookupJson = await lookup.json();
+    const end = lookupJson.data?.node?.currentPeriodEnd as string | undefined;
+    if (end) proUntil = new Date(end);
+  }
+
+  if (!proUntil || Number.isNaN(proUntil.getTime())) {
+    // Last resort: keep Pro for one 30-day billing cycle from now
+    proUntil = new Date();
+    proUntil.setUTCDate(proUntil.getUTCDate() + 30);
+  }
+
+  await upsertShopPlan({
+    shop,
+    plan: "pro",
+    subscriptionId: sub?.id || subscriptionId,
+    subscriptionStatus: "CANCELLED",
+    proUntil,
+  });
+
+  return {
+    proUntil,
+    message: `Subscription cancelled. Pro stays active until ${formatProUntilLabel(proUntil)}, then your plan changes to Free.`,
+  };
 }
 
 export async function syncSubscriptionFromShopify(
@@ -350,7 +532,7 @@ export async function syncSubscriptionFromShopify(
 ) {
   // Local bypass: plan is controlled in Settings (dev toggle), not Shopify Billing.
   if (useDevBillingBypass()) {
-    return getShopBilling(shop);
+    return expireProIfNeeded(shop);
   }
 
   const response = await admin.graphql(
@@ -362,6 +544,7 @@ export async function syncSubscriptionFromShopify(
             name
             status
             test
+            currentPeriodEnd
           }
         }
       }`,
@@ -381,10 +564,29 @@ export async function syncSubscriptionFromShopify(
       plan: "pro",
       subscriptionId: pro.id,
       subscriptionStatus: "ACTIVE",
+      proUntil: null,
     });
   }
 
-  const billing = await getShopBilling(shop);
+  const billing = await expireProIfNeeded(shop);
+  // Cancelled but still inside paid period — keep Pro until proUntil.
+  if (
+    billing.plan === "pro" &&
+    billing.proUntil &&
+    billing.proUntil.getTime() > Date.now()
+  ) {
+    return upsertShopPlan({
+      shop,
+      plan: "pro",
+      subscriptionId: billing.subscriptionId,
+      subscriptionStatus:
+        billing.subscriptionStatus === "PENDING"
+          ? "PENDING"
+          : billing.subscriptionStatus || "CANCELLED",
+      proUntil: billing.proUntil,
+    });
+  }
+
   return upsertShopPlan({
     shop,
     plan: "free",
@@ -393,6 +595,7 @@ export async function syncSubscriptionFromShopify(
       billing.subscriptionStatus === "PENDING"
         ? "PENDING"
         : billing.subscriptionStatus || "INACTIVE",
+    proUntil: null,
   });
 }
 
@@ -408,6 +611,7 @@ export async function setDevPlan(shop: string, plan: ShopPlanId) {
     subscriptionId:
       next === "pro" ? `gid://shopify/AppSubscription/dev-${shop}` : null,
     subscriptionStatus: next === "pro" ? "ACTIVE" : "INACTIVE",
+    proUntil: null,
   });
 }
 
@@ -415,15 +619,65 @@ export async function applySubscriptionWebhook(input: {
   shop: string;
   subscriptionId?: string | null;
   status?: string | null;
+  currentPeriodEnd?: string | Date | null;
 }) {
   const status = (input.status || "").toUpperCase();
   const isActive = status === "ACTIVE";
+  const isCancelled = status === "CANCELLED" || status === "CANCELED";
+
+  if (isActive) {
+    await upsertShopPlan({
+      shop: input.shop,
+      plan: "pro",
+      subscriptionId: input.subscriptionId || null,
+      subscriptionStatus: status,
+      proUntil: null,
+    });
+    return;
+  }
+
+  const existing = await getShopBilling(input.shop);
+  let proUntil: Date | null = existing.proUntil;
+
+  if (input.currentPeriodEnd) {
+    const parsed = new Date(input.currentPeriodEnd);
+    if (!Number.isNaN(parsed.getTime())) {
+      proUntil = parsed;
+    }
+  }
+
+  // Merchant cancelled: keep Pro until paid period ends.
+  if (isCancelled && proUntil && proUntil.getTime() > Date.now()) {
+    await upsertShopPlan({
+      shop: input.shop,
+      plan: "pro",
+      subscriptionId: input.subscriptionId || existing.subscriptionId,
+      subscriptionStatus: "CANCELLED",
+      proUntil,
+    });
+    return;
+  }
+
+  if (isCancelled && !proUntil) {
+    // Webhook without period end and no local proUntil yet — keep Pro for 30 days.
+    proUntil = new Date();
+    proUntil.setUTCDate(proUntil.getUTCDate() + 30);
+    await upsertShopPlan({
+      shop: input.shop,
+      plan: "pro",
+      subscriptionId: input.subscriptionId || existing.subscriptionId,
+      subscriptionStatus: "CANCELLED",
+      proUntil,
+    });
+    return;
+  }
 
   await upsertShopPlan({
     shop: input.shop,
-    plan: isActive ? "pro" : "free",
-    subscriptionId: input.subscriptionId || null,
+    plan: "free",
+    subscriptionId: input.subscriptionId || existing.subscriptionId,
     subscriptionStatus: status || null,
+    proUntil: null,
   });
 }
 
@@ -434,10 +688,16 @@ export async function clearShopBillingData(shop: string) {
 
 export function planSummary(access: AiAccess) {
   if (access.plan === "pro") {
+    const cancelNote =
+      access.cancelPending && access.proUntil
+        ? `Cancelled — Pro stays until ${formatProUntilLabel(new Date(access.proUntil))}, then Free.`
+        : null;
     return {
       name: "Pro",
       priceLabel: `$${PRO_PRICE}/mo`,
-      usageLabel: "Unlimited AI actions",
+      usageLabel: cancelNote || "Unlimited AI actions",
+      cancelPending: access.cancelPending,
+      proUntil: access.proUntil,
       features: [
         "Unlimited AI generations",
         "Bulk optimize products & collections",
@@ -451,6 +711,8 @@ export function planSummary(access: AiAccess) {
     name: "Free",
     priceLabel: "$0",
     usageLabel: `${access.used}/${access.limit ?? FREE_DAILY_AI_LIMIT} AI actions today`,
+    cancelPending: false,
+    proUntil: null as string | null,
     features: [
       `${FREE_DAILY_AI_LIMIT} AI actions per day`,
       "Browse products & collections",

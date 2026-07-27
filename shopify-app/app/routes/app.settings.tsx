@@ -13,6 +13,7 @@ import { canViewAppLogs } from "../lib/error-log.server";
 import {
   buildBillingReturnUrl,
   canUseAi,
+  cancelProSubscription,
   createProSubscription,
   FREE_DAILY_AI_LIMIT,
   planSummary,
@@ -83,6 +84,26 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     return { ok: true as const, intent: "sync" as const };
   }
 
+  if (intent === "cancel") {
+    try {
+      const result = await cancelProSubscription(admin, session.shop);
+      return {
+        ok: true as const,
+        intent: "cancel" as const,
+        message: result.message,
+        proUntil: result.proUntil.toISOString(),
+      };
+    } catch (error) {
+      return {
+        ok: false as const,
+        error:
+          error instanceof Error
+            ? error.message
+            : "Could not cancel subscription",
+      };
+    }
+  }
+
   if (intent === "dev_plan") {
     const plan = String(formData.get("plan") || "") === "pro" ? "pro" : "free";
     try {
@@ -139,6 +160,15 @@ export default function SettingsPage() {
 
     if (fetcher.data.ok && fetcher.data.intent === "sync") {
       shopify.toast.show("Plan status refreshed");
+      return;
+    }
+
+    if (fetcher.data.ok && fetcher.data.intent === "cancel") {
+      shopify.toast.show(
+        "message" in fetcher.data && fetcher.data.message
+          ? fetcher.data.message
+          : "Subscription cancelled. Pro stays until the end of this billing period.",
+      );
       return;
     }
 
@@ -225,18 +255,46 @@ export default function SettingsPage() {
                 label={`Upgrade to Pro — $${proPrice}/mo`}
               />
             </div>
+          ) : billing.cancelPending ? (
+            <p className="dashboard-settings-note" style={{ color: "#b45309" }}>
+              Subscription cancelled. You keep Pro until{" "}
+              <strong>
+                {billing.proUntil
+                  ? new Date(billing.proUntil).toLocaleDateString(undefined, {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })
+                  : "the end of this billing period"}
+              </strong>
+              . After that date your plan becomes Free (
+              {freeLimit} AI actions/day).
+            </p>
           ) : (
             <>
               <p className="dashboard-settings-note">
-                Pro is active. To manage or cancel your subscription, open{" "}
-                <strong>Shopify Admin → Settings → Apps and sales channels</strong>{" "}
-                (or Billing), find AI Commerce Suite, and manage the plan there.
-                Charges appear on your Shopify invoice.
+                Pro is active. Charges appear on your Shopify invoice. Cancel
+                anytime — you keep Pro until the end of the current paid period.
               </p>
-              <p className="dashboard-settings-note">
-                After cancelling, click <em>Refresh plan status</em> below if the
-                app still shows Pro.
-              </p>
+              <fetcher.Form method="post" style={{ marginTop: "0.6rem" }}>
+                <input type="hidden" name="intent" value="cancel" />
+                <button
+                  type="submit"
+                  className="dashboard-btn dashboard-btn-ghost"
+                  disabled={isBusy}
+                  onClick={(event) => {
+                    if (
+                      !confirm(
+                        "Cancel Pro subscription? You will keep Pro until the end of this billing period, then switch to Free.",
+                      )
+                    ) {
+                      event.preventDefault();
+                    }
+                  }}
+                >
+                  Cancel subscription
+                </button>
+              </fetcher.Form>
             </>
           )}
           <fetcher.Form method="post" style={{ marginTop: "0.6rem" }}>
