@@ -46,6 +46,41 @@ class BillingServiceTest extends TestCase
         Mail::assertSent(ProUpgradedMail::class, fn (ProUpgradedMail $mail) => $mail->hasTo('buyer@example.com'));
     }
 
+    public function test_subscription_created_matches_by_customer_email_when_custom_data_missing(): void
+    {
+        Mail::fake();
+
+        $user = User::factory()->create([
+            'plan' => 'free',
+            'email' => 'email-match@example.com',
+            'lemon_squeezy_customer_id' => null,
+            'lemon_squeezy_subscription_id' => null,
+        ]);
+
+        $service = new BillingService;
+        $updated = $service->applySubscriptionWebhook([
+            'meta' => [
+                'event_name' => 'subscription_created',
+            ],
+            'data' => [
+                'type' => 'subscriptions',
+                'id' => 'sub_email_1',
+                'attributes' => [
+                    'status' => 'active',
+                    'customer_email' => 'email-match@example.com',
+                    'customer_id' => 111,
+                    'renews_at' => now()->addMonth()->toIso8601String(),
+                    'ends_at' => null,
+                ],
+            ],
+        ]);
+
+        $this->assertNotNull($updated);
+        $this->assertSame('pro', $updated->plan);
+        $this->assertSame('sub_email_1', $updated->lemon_squeezy_subscription_id);
+        $this->assertSame('111', $updated->lemon_squeezy_customer_id);
+    }
+
     public function test_already_pro_webhook_does_not_resend_pro_email(): void
     {
         Mail::fake();

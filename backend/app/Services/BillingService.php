@@ -103,9 +103,9 @@ class BillingService
             }
         }
 
-        $email = $attributes['user_email'] ?? null;
+        $email = $attributes['user_email'] ?? $attributes['customer_email'] ?? $attributes['email'] ?? null;
         if (filled($email)) {
-            return User::where('email', $email)->first();
+            return User::where('email', (string) $email)->first();
         }
 
         return null;
