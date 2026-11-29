@@ -36,10 +36,10 @@ class AppServiceProvider extends ServiceProvider
         VerifyEmail::toMailUsing(function (object $notifiable, string $url): MailMessage {
             return (new MailMessage)
                 ->subject('Confirm your email')
-                ->greeting('Hello '.$notifiable->name.'!')
-                ->line('Please confirm your email address to unlock Pro checkout and keep your account secure.')
-                ->action('Confirm email', $url)
-                ->line('This link expires in 60 minutes. Free tools work without confirmation.');
+                ->markdown('emails.verify-email', [
+                    'url' => $url,
+                    'userName' => $notifiable->name,
+                ]);
         });
     }
 }
