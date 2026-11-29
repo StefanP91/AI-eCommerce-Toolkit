@@ -34,7 +34,7 @@ export default function DashboardLayout() {
   return (
     <div className="d-flex dashboard-shell" style={{ minHeight: '100vh' }}>
       <Sidebar collapsed={collapsed} onToggle={toggleSidebar} />
-      <div className="d-flex flex-column flex-grow-1" style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
+      <div className="d-flex flex-column flex-grow-1 min-w-0" style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
         <main className="flex-grow-1 p-4 dashboard-main">
           <EmailVerificationBanner />
           <Outlet />

@@ -64,20 +64,20 @@ export default function SchemaGenerator() {
   };
 
   return (
-    <div>
+    <div className="schema-generator-page">
       <div className="mb-4">
         <h3 className="mb-1">Schema Generator</h3>
         <p className="text-muted mb-0">Generate JSON-LD Product schema markup for Google rich results. Free — no AI credits used.</p>
       </div>
 
       <Row className="g-4">
-        <Col lg={result ? 5 : 12}>
+        <Col lg={result ? 5 : 12} className="min-w-0">
           <Card className="border-0 shadow-sm">
             <Card.Body className="p-4">
               {error && <Alert variant="danger">{error}</Alert>}
               <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3">
-                  <div className="d-flex gap-2">
+                  <div className="d-flex flex-wrap gap-2">
                     <Button variant={source === 'project' ? 'primary' : 'outline-secondary'} size="sm" type="button" onClick={() => setSource('project')}>Saved Project</Button>
                     <Button variant={source === 'manual' ? 'primary' : 'outline-secondary'} size="sm" type="button" onClick={() => setSource('manual')}>Manual</Button>
                   </div>
@@ -144,17 +144,17 @@ export default function SchemaGenerator() {
         </Col>
 
         {result && (
-          <Col lg={7}>
-            <Card className="border-0 shadow-sm">
-              <Card.Header className="bg-white d-flex justify-content-between align-items-center">
+          <Col lg={7} className="min-w-0">
+            <Card className="border-0 shadow-sm schema-output-card">
+              <Card.Header className="bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <span className="fw-semibold">JSON-LD Product Schema</span>
-                <div className="d-flex gap-2">
+                <div className="d-flex flex-wrap gap-2">
                   <Button variant="outline-secondary" size="sm" onClick={handleCopy}>{copied ? 'Copied!' : 'Copy'}</Button>
                   <Button variant="primary" size="sm" onClick={handleDownload}>Download</Button>
                 </div>
               </Card.Header>
-              <Card.Body>
-                <pre className="bg-light p-3 rounded small mb-0" style={{ maxHeight: 500, overflow: 'auto' }}>
+              <Card.Body className="min-w-0">
+                <pre className="schema-json-output bg-light p-3 rounded small mb-0">
                   {result.json_ld}
                 </pre>
                 <p className="text-muted small mt-3 mb-0">

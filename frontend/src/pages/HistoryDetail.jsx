@@ -148,7 +148,7 @@ export default function HistoryDetail() {
       {item.type === 'schema_generator' && data.json_ld && (
         <Card className="border-0 shadow-sm">
           <Card.Body>
-            <pre className="bg-light p-3 rounded small mb-0">{data.json_ld}</pre>
+            <pre className="schema-json-output bg-light p-3 rounded small mb-0">{data.json_ld}</pre>
           </Card.Body>
         </Card>
       )}
