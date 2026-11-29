@@ -22,8 +22,8 @@ See docs:
 
 Privacy / Terms (also linked in Settings):
 
-- https://ai-ecommerce-suite.netlify.app/privacy
-- https://ai-ecommerce-suite.netlify.app/terms
+- https://aiecommercesuite.com/privacy
+- https://aiecommercesuite.com/terms
 
 ## Local development
 

@@ -464,7 +464,7 @@ export default function SettingsPage() {
           <div className="dashboard-tools-actions">
             <a
               className="dashboard-btn dashboard-btn-ghost"
-              href="https://ai-ecommerce-suite.netlify.app/privacy"
+              href="https://aiecommercesuite.com/privacy"
               target="_blank"
               rel="noreferrer"
             >
@@ -472,7 +472,7 @@ export default function SettingsPage() {
             </a>
             <a
               className="dashboard-btn dashboard-btn-ghost"
-              href="https://ai-ecommerce-suite.netlify.app/terms"
+              href="https://aiecommercesuite.com/terms"
               target="_blank"
               rel="noreferrer"
             >

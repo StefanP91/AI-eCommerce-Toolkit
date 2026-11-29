@@ -16,7 +16,7 @@ class StorefrontSessionService
             'cookies' => $jar,
             'allow_redirects' => true,
         ])->withHeaders([
-            'User-Agent' => 'Mozilla/5.0 (compatible; AICommerceSuite/1.0; +https://ai-ecommerce-suite.netlify.app)',
+            'User-Agent' => 'Mozilla/5.0 (compatible; AICommerceSuite/1.0; +https://aiecommercesuite.com)',
             'Accept' => 'text/html,application/xhtml+xml,application/xml,text/xml,*/*',
         ])->timeout(20);
 

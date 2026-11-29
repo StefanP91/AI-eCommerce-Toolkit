@@ -1,4 +1,4 @@
-const SITE = 'https://ai-ecommerce-suite.netlify.app';
+const SITE = 'https://aiecommercesuite.com';
 
 const PAGES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },

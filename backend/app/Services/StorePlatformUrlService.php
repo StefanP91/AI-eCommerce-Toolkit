@@ -156,7 +156,7 @@ class StorePlatformUrlService
     private function defaultHttpClient(): PendingRequest
     {
         return Http::withHeaders([
-            'User-Agent' => 'Mozilla/5.0 (compatible; AICommerceSuite/1.0; +https://ai-ecommerce-suite.netlify.app)',
+            'User-Agent' => 'Mozilla/5.0 (compatible; AICommerceSuite/1.0; +https://aiecommercesuite.com)',
             'Accept' => 'text/html,application/xhtml+xml',
         ])->timeout(15);
     }
