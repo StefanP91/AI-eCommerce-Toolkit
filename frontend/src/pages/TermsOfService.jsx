@@ -1,4 +1,4 @@
-import LegalLayout from '../components/LegalLayout';
+﻿import LegalLayout from '../components/LegalLayout';
 
 export default function TermsOfService() {
   return (
@@ -6,7 +6,7 @@ export default function TermsOfService() {
       <p>
         These Terms of Service (&quot;Terms&quot;) govern your use of AI Commerce Suite, operated by AI
         Ecommerce Solutions, available at{' '}
-        <a href="https://ai-ecommerce-suite.netlify.app">ai-ecommerce-suite.netlify.app</a> and as an
+        <a href="https://aiecommercesuite.com">aiecommercesuite.com</a> and as an
         embedded app in Shopify Admin. By creating an account, installing the Shopify app, or using the
         service, you agree to these Terms.
       </p>

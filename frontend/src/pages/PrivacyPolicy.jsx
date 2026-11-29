@@ -1,11 +1,11 @@
-import LegalLayout from '../components/LegalLayout';
+﻿import LegalLayout from '../components/LegalLayout';
 
 export default function PrivacyPolicy() {
   return (
     <LegalLayout title="Privacy Policy">
       <p>
         AI Commerce Suite (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) operates the website at{' '}
-        <a href="https://ai-ecommerce-suite.netlify.app">ai-ecommerce-suite.netlify.app</a> and the
+        <a href="https://aiecommercesuite.com">aiecommercesuite.com</a> and the
         embedded Shopify Admin app &quot;AI Commerce Suite&quot;. This Privacy Policy explains how we
         collect, use, and protect your information when you use our web SaaS or our Shopify app.
       </p>

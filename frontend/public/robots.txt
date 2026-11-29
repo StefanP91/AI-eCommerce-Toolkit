@@ -1,4 +1,4 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 Allow: /privacy
 Allow: /terms
@@ -24,4 +24,5 @@ Disallow: /support
 Disallow: /forgot-password
 Disallow: /reset-password
 
-Sitemap: https://ai-ecommerce-suite.netlify.app/sitemap.xml
+Sitemap: https://aiecommercesuite.com/sitemap.xml
+
