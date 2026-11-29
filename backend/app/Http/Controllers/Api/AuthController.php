@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\WelcomeMail;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\Validation\ValidationException;
@@ -34,8 +37,26 @@ class AuthController extends Controller
 
     $token = $user->createToken('auth-token')->plainTextToken;
 
+    try {
+      Mail::to($user->email)->send(new WelcomeMail($user));
+    } catch (\Throwable $e) {
+      Log::warning('Welcome email failed', [
+        'user_id' => $user->id,
+        'error' => $e->getMessage(),
+      ]);
+    }
+
+    try {
+      $user->sendEmailVerificationNotification();
+    } catch (\Throwable $e) {
+      Log::warning('Verification email failed', [
+        'user_id' => $user->id,
+        'error' => $e->getMessage(),
+      ]);
+    }
+
     return response()->json([
-      'user' => $user,
+      'user' => $user->fresh(),
       'token' => $token,
       'selected_plan' => $selectedPlan,
     ], 201);

@@ -31,8 +31,21 @@ class SettingsController extends Controller
       $user->name = $validated['name'];
     }
 
-    if (isset($validated['email'])) {
+    if (isset($validated['email']) && $validated['email'] !== $user->email) {
       $user->email = $validated['email'];
+      $user->email_verified_at = null;
+      $user->save();
+
+      try {
+        $user->sendEmailVerificationNotification();
+      } catch (\Throwable $e) {
+        \Illuminate\Support\Facades\Log::warning('Verification email failed after email change', [
+          'user_id' => $user->id,
+          'error' => $e->getMessage(),
+        ]);
+      }
+
+      return response()->json($user->fresh());
     }
 
     $user->save();

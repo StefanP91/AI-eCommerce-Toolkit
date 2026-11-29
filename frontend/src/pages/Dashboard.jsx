@@ -12,12 +12,39 @@ export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [checkoutMessage, setCheckoutMessage] = useState('');
+  const [verifiedMessage, setVerifiedMessage] = useState('');
 
   useEffect(() => {
     api.get('/dashboard/stats')
       .then((res) => setStats(res.data))
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    const verified = searchParams.get('verified');
+    const verifyPro = searchParams.get('verify');
+    let changed = false;
+
+    if (verified === '1') {
+      setVerifiedMessage('Email confirmed. You can upgrade to Pro whenever you are ready.');
+      refreshUser?.().catch(() => {});
+      searchParams.delete('verified');
+      changed = true;
+    } else if (verified === '0') {
+      searchParams.delete('verified');
+      changed = true;
+    }
+
+    if (verifyPro === 'pro') {
+      setVerifiedMessage('Account created. Confirm your email (check inbox), then upgrade to Pro from Pricing.');
+      searchParams.delete('verify');
+      changed = true;
+    }
+
+    if (changed) {
+      setSearchParams(searchParams, { replace: true });
+    }
+  }, [searchParams, setSearchParams, refreshUser]);
 
   useEffect(() => {
     const checkout = searchParams.get('checkout');
@@ -67,6 +94,17 @@ export default function Dashboard() {
           onClose={() => setCheckoutMessage('')}
         >
           {checkoutMessage}
+        </Alert>
+      )}
+
+      {verifiedMessage && (
+        <Alert
+          variant="success"
+          className="mb-4"
+          dismissible
+          onClose={() => setVerifiedMessage('')}
+        >
+          {verifiedMessage}
         </Alert>
       )}
 

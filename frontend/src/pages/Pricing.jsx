@@ -78,6 +78,10 @@ export default function Pricing() {
 
   const startCheckout = async (source = 'pricing') => {
     setError('');
+    if (user && !user.email_verified_at) {
+      setError('Please confirm your email before upgrading to Pro. Open your dashboard to resend the confirmation link.');
+      return;
+    }
     setCheckoutLoading(true);
     trackUpgradeClick(source);
     trackBeginCheckout('pro', 19, 'USD');

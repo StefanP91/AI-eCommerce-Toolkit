@@ -39,6 +39,13 @@ class BillingController extends Controller
             ], 422);
         }
 
+        if (! $user->hasVerifiedEmail()) {
+            return response()->json([
+                'message' => 'Please confirm your email before upgrading to Pro. Check your inbox for the verification link.',
+                'email_verification_required' => true,
+            ], 422);
+        }
+
         try {
             $checkout = $this->lemonSqueezy->createCheckout($user);
         } catch (\RuntimeException $e) {

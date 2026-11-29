@@ -67,6 +67,10 @@ export default function Settings() {
 
   const startCheckout = async () => {
     setError('');
+    if (!user?.email_verified_at) {
+      setError('Please confirm your email before upgrading to Pro. Use Resend in the banner above.');
+      return;
+    }
     setCheckoutLoading(true);
     trackUpgradeClick('settings');
     trackBeginCheckout('pro', 19, 'USD');

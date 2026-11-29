@@ -4,8 +4,7 @@ import { Modal, Form, Button, Alert, Badge } from 'react-bootstrap';
 import { useAuth } from '../../context/AuthContext';
 import { PLANS } from '../../constants/plans';
 import BrandLogo from '../BrandLogo';
-import api from '../../api/client';
-import { trackBeginCheckout, trackSignUp } from '../../utils/analytics';
+import { trackSignUp } from '../../utils/analytics';
 
 export default function RegisterModal({ show, onHide, onSwitchToLogin, initialPlan = 'free' }) {
   const { register } = useAuth();
@@ -28,15 +27,6 @@ export default function RegisterModal({ show, onHide, onSwitchToLogin, initialPl
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const startProCheckout = async () => {
-    trackBeginCheckout('pro', 19, 'USD');
-    const res = await api.post('/billing/checkout');
-    if (!res.data?.url) {
-      throw new Error('Checkout URL was missing.');
-    }
-    window.location.href = res.data.url;
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -45,18 +35,7 @@ export default function RegisterModal({ show, onHide, onSwitchToLogin, initialPl
       await register(form.name, form.email, form.password, form.password_confirmation, plan);
       trackSignUp('email', plan);
       handleClose();
-
-      if (plan === 'pro') {
-        try {
-          await startProCheckout();
-          return;
-        } catch {
-          navigate('/pricing?checkout=start');
-          return;
-        }
-      }
-
-      navigate('/dashboard');
+      navigate(plan === 'pro' ? '/dashboard?verify=pro' : '/dashboard');
     } catch (err) {
       const errors = err.response?.data?.errors;
       if (errors) {
@@ -105,7 +84,7 @@ export default function RegisterModal({ show, onHide, onSwitchToLogin, initialPl
             </div>
             {plan === 'pro' && (
               <Form.Text className="text-muted">
-                After signup you&apos;ll go straight to Lemon Squeezy checkout. When payment completes, you&apos;ll return to your dashboard.
+                After signup, confirm your email — then you can continue to Pro checkout from Pricing.
               </Form.Text>
             )}
           </Form.Group>
@@ -138,8 +117,8 @@ export default function RegisterModal({ show, onHide, onSwitchToLogin, initialPl
 
           <Button type="submit" variant="primary" className="w-100" disabled={loading}>
             {loading
-              ? (plan === 'pro' ? 'Opening checkout...' : 'Creating account...')
-              : (plan === 'pro' ? 'Continue to Pro checkout' : 'Create Free Account')}
+              ? 'Creating account...'
+              : (plan === 'pro' ? 'Create account & confirm email' : 'Create Free Account')}
           </Button>
         </Form>
 

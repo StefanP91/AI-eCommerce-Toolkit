@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BulkUploadController;
 use App\Http\Controllers\Api\CreditsController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\HistoryController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\SettingsController;
@@ -22,12 +23,17 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 Route::post('/analytics/visit', [AnalyticsController::class, 'track']);
 Route::get('/auth/shopify/callback', [ShopifyAuthController::class, 'callback']);
 Route::post('/billing/webhook', [\App\Http\Controllers\Api\BillingController::class, 'webhook']);
+Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+    ->middleware(['signed'])
+    ->name('verification.verify');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::middleware('active')->group(function () {
         Route::get('/user', [AuthController::class, 'user']);
+        Route::post('/email/verification-notification', [EmailVerificationController::class, 'send']);
+        Route::get('/email/verification-status', [EmailVerificationController::class, 'notice']);
 
     Route::get('/dashboard/stats', [DashboardController::class, 'stats']);
     Route::get('/credits', [CreditsController::class, 'show']);

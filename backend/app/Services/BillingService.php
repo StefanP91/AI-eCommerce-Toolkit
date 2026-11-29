@@ -2,8 +2,11 @@
 
 namespace App\Services;
 
+use App\Mail\ProUpgradedMail;
 use App\Models\User;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class BillingService
 {
@@ -39,6 +42,8 @@ class BillingService
         $endsAt = $attributes['ends_at'] ?? null;
         $renewsAt = $attributes['renews_at'] ?? null;
 
+        $wasPro = $user->plan === 'pro';
+
         $user->fill([
             'lemon_squeezy_customer_id' => isset($attributes['customer_id'])
                 ? (string) $attributes['customer_id']
@@ -55,7 +60,20 @@ class BillingService
         $user->plan = $this->planForStatus($status, $event, $user->subscription_ends_at);
         $user->save();
 
-        return $user->fresh();
+        $fresh = $user->fresh();
+
+        if (! $wasPro && $fresh?->plan === 'pro') {
+            try {
+                Mail::to($fresh->email)->send(new ProUpgradedMail($fresh));
+            } catch (\Throwable $e) {
+                Log::warning('Pro upgraded email failed', [
+                    'user_id' => $fresh->id,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        }
+
+        return $fresh;
     }
 
     private function resolveUser(array $payload, array $attributes): ?User

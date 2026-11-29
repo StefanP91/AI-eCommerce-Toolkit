@@ -3,6 +3,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Container, Spinner } from 'react-bootstrap';
 import Sidebar from './Sidebar';
+import EmailVerificationBanner from './EmailVerificationBanner';
 
 export default function DashboardLayout() {
   const { user, loading } = useAuth();
@@ -34,6 +35,7 @@ export default function DashboardLayout() {
     <div className="d-flex dashboard-shell" style={{ minHeight: '100vh' }}>
       <Sidebar collapsed={collapsed} onToggle={toggleSidebar} />
       <main className="flex-grow-1 p-4 dashboard-main" style={{ backgroundColor: '#f8f9fa' }}>
+        <EmailVerificationBanner />
         <Outlet />
       </main>
     </div>

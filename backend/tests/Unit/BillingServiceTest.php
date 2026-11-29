@@ -2,9 +2,11 @@
 
 namespace Tests\Unit;
 
+use App\Mail\ProUpgradedMail;
 use App\Models\User;
 use App\Services\BillingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class BillingServiceTest extends TestCase
@@ -13,6 +15,8 @@ class BillingServiceTest extends TestCase
 
     public function test_subscription_created_upgrades_user_to_pro(): void
     {
+        Mail::fake();
+
         $user = User::factory()->create(['plan' => 'free', 'email' => 'buyer@example.com']);
 
         $service = new BillingService;
@@ -39,6 +43,39 @@ class BillingServiceTest extends TestCase
         $this->assertSame('active', $updated->subscription_status);
         $this->assertSame('999', $updated->lemon_squeezy_subscription_id);
         $this->assertSame('55', $updated->lemon_squeezy_customer_id);
+        Mail::assertSent(ProUpgradedMail::class, fn (ProUpgradedMail $mail) => $mail->hasTo('buyer@example.com'));
+    }
+
+    public function test_already_pro_webhook_does_not_resend_pro_email(): void
+    {
+        Mail::fake();
+
+        $user = User::factory()->create([
+            'plan' => 'pro',
+            'email' => 'pro@example.com',
+            'lemon_squeezy_subscription_id' => '999',
+            'subscription_status' => 'active',
+        ]);
+
+        $service = new BillingService;
+        $service->applySubscriptionWebhook([
+            'meta' => [
+                'event_name' => 'subscription_updated',
+                'custom_data' => ['user_id' => (string) $user->id],
+            ],
+            'data' => [
+                'type' => 'subscriptions',
+                'id' => '999',
+                'attributes' => [
+                    'status' => 'active',
+                    'customer_id' => 55,
+                    'renews_at' => now()->addMonth()->toIso8601String(),
+                    'ends_at' => null,
+                ],
+            ],
+        ]);
+
+        Mail::assertNothingSent();
     }
 
     public function test_subscription_expired_downgrades_to_free(): void
