@@ -120,7 +120,7 @@ export default function TermsOfService() {
         Web SaaS subscription refunds are handled according to Lemon Squeezy&apos;s refund policy and
         applicable law. Shopify app charges follow Shopify&apos;s billing and refund processes. If you
         believe you were charged in error, contact us at{' '}
-        <a href="mailto:stefanpanov0@gmail.com">stefanpanov0@gmail.com</a> within 14 days of the charge.
+        <a href="mailto:support@aiecommercesuite.com">support@aiecommercesuite.com</a> within 14 days of the charge.
       </p>
 
       <h5>13. Governing Law</h5>
@@ -139,7 +139,7 @@ export default function TermsOfService() {
       <h5>15. Contact</h5>
       <p>
         Questions about these Terms? Contact us at{' '}
-        <a href="mailto:stefanpanov0@gmail.com">stefanpanov0@gmail.com</a>.
+        <a href="mailto:support@aiecommercesuite.com">support@aiecommercesuite.com</a>.
       </p>
     </LegalLayout>
   );

@@ -87,7 +87,7 @@ export default function Support() {
 
       <p className="text-muted small mt-3 mb-0">
         You can also email us directly at{' '}
-        <a href="mailto:stefanpanov0@gmail.com">stefanpanov0@gmail.com</a>.
+        <a href="mailto:support@aiecommercesuite.com">support@aiecommercesuite.com</a>.
       </p>
     </div>
   );

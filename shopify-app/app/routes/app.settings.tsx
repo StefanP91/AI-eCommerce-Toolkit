@@ -453,11 +453,11 @@ export default function SettingsPage() {
           <p className="dashboard-settings-note" style={{ marginTop: 0 }}>
             Questions or issues? Email{" "}
             <a
-              href="mailto:stefanpanov0@gmail.com"
+              href="mailto:support@aiecommercesuite.com"
               target="_blank"
               rel="noreferrer"
             >
-              stefanpanov0@gmail.com
+              support@aiecommercesuite.com
             </a>
             .
           </p>
@@ -480,7 +480,7 @@ export default function SettingsPage() {
             </a>
             <a
               className="dashboard-btn dashboard-btn-ghost"
-              href="mailto:stefanpanov0@gmail.com"
+              href="mailto:support@aiecommercesuite.com"
               target="_blank"
               rel="noreferrer"
             >

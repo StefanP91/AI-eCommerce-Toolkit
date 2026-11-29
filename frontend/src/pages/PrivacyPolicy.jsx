@@ -114,7 +114,7 @@ export default function PrivacyPolicy() {
       </ul>
       <p>
         To exercise these rights, contact us at{' '}
-        <a href="mailto:stefanpanov0@gmail.com">stefanpanov0@gmail.com</a>.
+        <a href="mailto:support@aiecommercesuite.com">support@aiecommercesuite.com</a>.
       </p>
 
       <h5>8. Cookies</h5>
@@ -139,7 +139,7 @@ export default function PrivacyPolicy() {
       <h5>11. Contact</h5>
       <p>
         If you have questions about this Privacy Policy, contact us at{' '}
-        <a href="mailto:stefanpanov0@gmail.com">stefanpanov0@gmail.com</a>.
+        <a href="mailto:support@aiecommercesuite.com">support@aiecommercesuite.com</a>.
       </p>
     </LegalLayout>
   );
