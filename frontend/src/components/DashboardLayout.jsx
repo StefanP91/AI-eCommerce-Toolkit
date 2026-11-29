@@ -34,10 +34,17 @@ export default function DashboardLayout() {
   return (
     <div className="d-flex dashboard-shell" style={{ minHeight: '100vh' }}>
       <Sidebar collapsed={collapsed} onToggle={toggleSidebar} />
-      <main className="flex-grow-1 p-4 dashboard-main" style={{ backgroundColor: '#f8f9fa' }}>
-        <EmailVerificationBanner />
-        <Outlet />
-      </main>
+      <div className="d-flex flex-column flex-grow-1" style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
+        <main className="flex-grow-1 p-4 dashboard-main">
+          <EmailVerificationBanner />
+          <Outlet />
+        </main>
+        <footer className="border-top bg-white py-3">
+          <Container className="small text-muted">
+            © {new Date().getFullYear()} AI Commerce Suite
+          </Container>
+        </footer>
+      </div>
     </div>
   );
 }
