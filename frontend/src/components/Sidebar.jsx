@@ -3,6 +3,7 @@ import { Nav, Button, OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import CreditsBar from './CreditsBar';
 import BrandLogo from './BrandLogo';
+import { trackNavClick } from '../utils/analytics';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: '📊' },
@@ -38,6 +39,7 @@ export default function Sidebar({ collapsed, onToggle }) {
         key={item.to}
         to={item.to}
         title={collapsed ? item.label : undefined}
+        onClick={() => trackNavClick(item.label, item.to)}
         className={({ isActive }) =>
           `nav-link text-white rounded sidebar-link ${isActive ? 'bg-primary' : 'hover-bg-secondary'} ${
             collapsed ? 'sidebar-link-collapsed' : ''

@@ -4,6 +4,7 @@ import { Card, Button, Badge, Nav, Tab, Spinner } from 'react-bootstrap';
 import SeoScore from './SeoScore';
 import ExportButtons from './ExportButtons';
 import PublishToStorePanel from './store/PublishToStorePanel';
+import { trackResultTab } from '../utils/analytics';
 
 function CopyButton({ text }) {
   const [copied, setCopied] = useState(false);
@@ -53,6 +54,13 @@ export default function ProductResults({
 }) {
   const { content, seo_score, seo_checks, product } = result;
   const isSaved = Boolean(product?.id);
+  const [activeTab, setActiveTab] = useState('content');
+
+  const handleTabSelect = (key) => {
+    if (!key || key === activeTab) return;
+    setActiveTab(key);
+    trackResultTab(key);
+  };
 
   const handleCopyAll = async () => {
     const allText = [
@@ -130,7 +138,7 @@ export default function ProductResults({
         />
       )}
 
-      <Tab.Container defaultActiveKey="content">
+      <Tab.Container activeKey={activeTab} onSelect={handleTabSelect}>
         <Nav variant="tabs" className="mb-3">
           <Nav.Item><Nav.Link eventKey="content">Content</Nav.Link></Nav.Item>
           <Nav.Item><Nav.Link eventKey="seo">SEO</Nav.Link></Nav.Item>

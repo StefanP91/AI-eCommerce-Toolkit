@@ -96,3 +96,11 @@ export function trackPurchase(plan = 'pro', value = 19, currency = 'USD') {
 export function trackUpgradeClick(source = 'pricing') {
   trackEvent('upgrade_click', { source });
 }
+
+export function trackNavClick(label, path) {
+  trackEvent('nav_click', { nav_label: label, nav_path: path });
+}
+
+export function trackResultTab(tab) {
+  trackEvent('result_tab_click', { tab_name: tab });
+}
