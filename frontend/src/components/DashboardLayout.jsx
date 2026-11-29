@@ -40,8 +40,8 @@ export default function DashboardLayout() {
           <Outlet />
         </main>
         <footer className="border-top bg-white py-3">
-          <Container className="small text-muted">
-            © {new Date().getFullYear()} AI Commerce Suite
+          <Container className="small text-muted text-center">
+            © {new Date().getFullYear()} AI Commerce Suite. All rights reserved.
           </Container>
         </footer>
       </div>

@@ -40,13 +40,13 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
       </Container>
 
       <footer className="border-top bg-white py-3 mt-auto">
-        <Container style={{ maxWidth }} className="d-flex flex-wrap justify-content-between gap-2 small text-muted">
-          <span>© {new Date().getFullYear()} AI Commerce Suite. All rights reserved.</span>
-          <div className="d-flex gap-3">
+        <Container style={{ maxWidth }} className="small text-muted">
+          <div className="d-flex flex-wrap justify-content-center gap-3 mb-2">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/pricing">Pricing</Link>
           </div>
+          <div className="text-center">© {new Date().getFullYear()} AI Commerce Suite. All rights reserved.</div>
         </Container>
       </footer>
     </div>

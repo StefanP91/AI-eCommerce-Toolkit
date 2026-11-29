@@ -307,17 +307,22 @@ export default function Landing() {
       </section>
 
       <footer className="landing-footer">
-        <Container className="d-flex flex-wrap justify-content-between align-items-center gap-3">
-          <div className="d-flex align-items-center gap-2 text-white-50">
-            <img src="/favicon.png" alt="" width={28} height={28} aria-hidden="true" />
-            <span>AI Commerce Suite</span>
+        <Container>
+          <div className="landing-footer-top">
+            <div className="d-flex align-items-center gap-2 text-white-50">
+              <img src="/favicon.png" alt="" width={28} height={28} aria-hidden="true" />
+              <span>AI Commerce Suite</span>
+            </div>
+            <div className="landing-footer-links">
+              <Link to="/privacy">Privacy</Link>
+              <Link to="/terms">Terms</Link>
+              <button type="button" className="btn btn-link p-0 landing-footer-link-btn" onClick={openLogin}>
+                Sign In
+              </button>
+            </div>
           </div>
-          <div className="landing-footer-links">
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
-            <button type="button" className="btn btn-link p-0 landing-footer-link-btn" onClick={openLogin}>
-              Sign In
-            </button>
+          <div className="landing-footer-copyright">
+            © {new Date().getFullYear()} AI Commerce Suite. All rights reserved.
           </div>
         </Container>
       </footer>
