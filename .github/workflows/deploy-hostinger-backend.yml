@@ -1,0 +1,46 @@
+name: Deploy Hostinger backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy-hostinger-backend.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger-backend
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload backend files
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOSTINGER_SSH_HOST }}
+          username: ${{ secrets.HOSTINGER_SSH_USERNAME }}
+          key: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT }}
+          source: "backend/*"
+          target: "/home/u271783642/domains/api.aiecommercesuite.com/laravel"
+          overwrite: true
+          strip_components: 1
+          rm: false
+
+      - name: Run Laravel post-deploy commands
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOSTINGER_SSH_HOST }}
+          username: ${{ secrets.HOSTINGER_SSH_USERNAME }}
+          key: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT }}
+          script_stop: true
+          script: |
+            cd /home/u271783642/domains/api.aiecommercesuite.com/laravel
+            php artisan optimize:clear
+            php artisan migrate --force
+            php artisan config:cache
