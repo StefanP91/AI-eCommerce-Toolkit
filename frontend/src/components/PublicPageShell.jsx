@@ -41,7 +41,7 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
 
       <footer className="border-top bg-white py-3 mt-auto">
         <Container style={{ maxWidth }} className="d-flex flex-wrap justify-content-between gap-2 small text-muted">
-          <span>© {new Date().getFullYear()} AI Commerce Suite</span>
+          <span>© {new Date().getFullYear()} AI Commerce Suite. All rights reserved.</span>
           <div className="d-flex gap-3">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
