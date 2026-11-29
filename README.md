@@ -2,7 +2,8 @@
 
 AI-powered toolkit for eCommerce sellers. Generate product copy, optimize SEO, translate listings, scan live stores, and export ready-to-use content in seconds.
 
-**Live app:** [ai-ecommerce-suite.netlify.app](https://ai-ecommerce-suite.netlify.app)  
+**Live app:** [aiecommercesuite.com](https://aiecommercesuite.com)  
+**API:** [api.aiecommercesuite.com](https://api.aiecommercesuite.com/up)
 
 **Built for:** Shopify, WooCommerce, BigCommerce, Wix, Magento, Squarespace, PrestaShop, OpenCart, Square Online, and marketplace sellers.
 
@@ -38,11 +39,11 @@ Store scanning discovers product URLs from public sitemaps (including BigCommerc
 
 ## Tech stack
 
-- **Backend:** Laravel 12, PHP 8.2+, Sanctum
+- **Backend:** Laravel 12, PHP 8.3+, Sanctum
 - **Frontend:** React, Vite, React Bootstrap
 - **Shopify app:** Standalone embedded Admin app (`shopify-app/`) — AI optimize products without the website
 - **AI:** Google Gemini (default), OpenAI fallback
-- **Database:** SQLite (local) / PostgreSQL (production)
+- **Database:** SQLite (local) / MySQL on Hostinger (live)
 
 ---
 
@@ -67,11 +68,22 @@ Pro signup opens Lemon Squeezy checkout, then returns to the dashboard after pay
 ## Project structure
 
 ```text
-├── backend/     Laravel API (Render)
-├── frontend/    React SPA (Netlify)
-├── netlify.toml Sitemap + SPA routing
+├── backend/     Laravel API
+├── frontend/    React + Vite marketing site + dashboard
+├── shopify-app/ Shopify embedded app
+├── TXT/         Local-only credentials and deployment notes
+├── .github/     Frontend + backend deploy workflows
 └── README.md
 ```
+
+---
+
+## Deployment
+
+- **Frontend:** GitHub Actions builds `frontend/` and publishes the static site to Hostinger
+- **Backend:** GitHub Actions uploads `backend/` to Hostinger over SSH/SCP and runs Laravel post-deploy commands
+- **Domain:** `https://aiecommercesuite.com`
+- **API:** `https://api.aiecommercesuite.com`
 
 ---
 
