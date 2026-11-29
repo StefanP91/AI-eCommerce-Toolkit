@@ -43,11 +43,13 @@
   status = 200
   force = true
 
+# Send all public pages to the Hostinger/Cloudflare domain.
+# Keep the proxy/function rules above so Shopify Gemini proxy still works on Netlify.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
-  force = false
+  to = "https://aiecommercesuite.com/:splat"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/robots.txt"

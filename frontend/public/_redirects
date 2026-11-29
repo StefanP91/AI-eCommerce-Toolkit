@@ -4,4 +4,5 @@
 /api/gemini    /.netlify/functions/gemini-proxy    200!
 /shopify-app-boot    /shopify-app-boot.html    200!
 /shopify-app-boot/   /shopify-app-boot.html    200!
-/*    /index.html   200
+/shopify-app-ready    /.netlify/functions/shopify-app-ready    200!
+/*    https://aiecommercesuite.com/:splat    301!
