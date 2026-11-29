@@ -66,6 +66,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/bulk/template', [BulkUploadController::class, 'template']);
     Route::post('/bulk/upload', [BulkUploadController::class, 'store']);
     Route::get('/bulk/{bulkUpload}', [BulkUploadController::class, 'show']);
+    Route::get('/bulk/{bulkUpload}/export', [BulkUploadController::class, 'export']);
     Route::post('/bulk/{bulkUpload}/process-next', [BulkUploadController::class, 'processNext']);
     Route::delete('/bulk/{bulkUpload}', [BulkUploadController::class, 'destroy']);
 

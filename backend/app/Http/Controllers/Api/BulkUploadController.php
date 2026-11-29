@@ -5,11 +5,14 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Concerns\ManagesAiCredits;
 use App\Http\Controllers\Controller;
 use App\Models\BulkUpload;
+use App\Models\Product;
 use App\Services\BulkUploadService;
+use App\Services\ProductExportService;
 use App\Services\ProductImportService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
 
 class BulkUploadController extends Controller
 {
@@ -18,6 +21,7 @@ class BulkUploadController extends Controller
     public function __construct(
         private ProductImportService $importService,
         private BulkUploadService $bulkService,
+        private ProductExportService $exportService,
     ) {}
 
     public function template(): \Symfony\Component\HttpFoundation\Response
@@ -148,6 +152,36 @@ class BulkUploadController extends Controller
             'done' => $pending === 0,
             'generations_remaining' => $this->remainingGenerations($user),
             'credits' => $this->creditsSummary($user),
+        ]);
+    }
+
+    public function export(Request $request, BulkUpload $bulkUpload): JsonResponse
+    {
+        $this->authorizeBulkUpload($request, $bulkUpload);
+
+        $productIds = $bulkUpload->items()
+            ->where('status', 'completed')
+            ->whereNotNull('product_id')
+            ->orderBy('row_number')
+            ->pluck('product_id');
+
+        if ($productIds->isEmpty()) {
+            return response()->json(['message' => 'No optimized products to download yet.'], 422);
+        }
+
+        $products = Product::where('user_id', $request->user()->id)
+            ->whereIn('id', $productIds)
+            ->get()
+            ->sortBy(fn (Product $product) => $productIds->search($product->id))
+            ->values();
+
+        $base = pathinfo($bulkUpload->filename, PATHINFO_FILENAME);
+        $safe = Str::slug($base !== '' ? $base : 'bulk-export') ?: 'bulk-export';
+
+        return response()->json([
+            'content' => $this->exportService->bulkCsv($products),
+            'filename' => $safe.'-optimized.csv',
+            'mime' => 'text/csv',
         ]);
     }
 

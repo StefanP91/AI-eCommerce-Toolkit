@@ -6,6 +6,7 @@ import {
 import api from '../api/client';
 import { LANGUAGES, TONES, COUNTRIES, CATEGORIES } from '../constants/formOptions';
 import { notifyCreditsUpdated } from '../utils/credits';
+import { downloadFile } from '../utils/download';
 
 function statusBadge(status) {
   const map = {
@@ -32,9 +33,26 @@ export default function BulkUpload() {
   const [processing, setProcessing] = useState(false);
   const [done, setDone] = useState(false);
   const [limitReached, setLimitReached] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   const handleDefaultChange = (e) => {
     setDefaults({ ...defaults, [e.target.name]: e.target.value });
+  };
+
+  const downloadOptimized = async () => {
+    if (!bulkUpload || downloading) return;
+
+    setDownloading(true);
+    setError('');
+
+    try {
+      const res = await api.get(`/bulk/${bulkUpload.id}/export`);
+      downloadFile(res.data.content, res.data.filename, res.data.mime);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not download optimized CSV.');
+    } finally {
+      setDownloading(false);
+    }
   };
 
   const downloadTemplate = async () => {
@@ -130,6 +148,9 @@ export default function BulkUpload() {
     : 0;
 
   const pendingCount = items.filter((i) => i.status === 'pending').length;
+  const successfulCount = bulkUpload?.successful_rows
+    ?? items.filter((i) => i.status === 'completed').length;
+  const canDownload = !processing && successfulCount > 0 && (done || bulkUpload?.status === 'completed');
 
   return (
     <div>
@@ -206,17 +227,35 @@ export default function BulkUpload() {
                       <Badge bg={statusBadge(bulkUpload.status)}>{bulkUpload.status}</Badge>
                     </small>
                   </div>
-                  {pendingCount > 0 && !processing && (
-                    <Button variant="success" onClick={handleProcessAll}>
-                      ▶ Generate All ({pendingCount})
-                    </Button>
-                  )}
-                  {processing && (
-                    <Button variant="success" disabled>
-                      <Spinner animation="border" size="sm" className="me-2" />
-                      Processing...
-                    </Button>
-                  )}
+                  <div className="d-flex flex-wrap gap-2">
+                    {pendingCount > 0 && !processing && (
+                      <Button variant="success" onClick={handleProcessAll}>
+                        ▶ Generate All ({pendingCount})
+                      </Button>
+                    )}
+                    {processing && (
+                      <Button variant="success" disabled>
+                        <Spinner animation="border" size="sm" className="me-2" />
+                        Processing...
+                      </Button>
+                    )}
+                    {canDownload && (
+                      <Button
+                        variant="outline-primary"
+                        onClick={downloadOptimized}
+                        disabled={downloading}
+                      >
+                        {downloading ? (
+                          <>
+                            <Spinner animation="border" size="sm" className="me-2" />
+                            Preparing...
+                          </>
+                        ) : (
+                          '↓ Download optimized CSV'
+                        )}
+                      </Button>
+                    )}
+                  </div>
                 </div>
 
                 {(processing || done) && (
@@ -230,9 +269,34 @@ export default function BulkUpload() {
                 )}
 
                 {done && !limitReached && (
-                  <Alert variant="success" className="py-2">
-                    Bulk upload complete!{' '}
-                    <Link to="/projects">View saved projects →</Link>
+                  <Alert variant="success" className="py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <span>
+                      Bulk upload complete!{' '}
+                      <Link to="/projects">View saved projects →</Link>
+                    </span>
+                    {canDownload && (
+                      <Button
+                        size="sm"
+                        variant="primary"
+                        onClick={downloadOptimized}
+                        disabled={downloading}
+                      >
+                        {downloading ? 'Preparing...' : '↓ Download optimized CSV'}
+                      </Button>
+                    )}
+                  </Alert>
+                )}
+                {done && limitReached && canDownload && (
+                  <Alert variant="warning" className="py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <span>Partial batch ready — download the products that finished.</span>
+                    <Button
+                      size="sm"
+                      variant="outline-primary"
+                      onClick={downloadOptimized}
+                      disabled={downloading}
+                    >
+                      {downloading ? 'Preparing...' : '↓ Download optimized CSV'}
+                    </Button>
                   </Alert>
                 )}
 

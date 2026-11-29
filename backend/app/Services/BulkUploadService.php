@@ -47,11 +47,11 @@ class BulkUploadService
             $input = $item->toInputArray();
             $content = $this->aiService->generate($input);
 
-            if (empty($input['product_name'])) {
-                $input['product_name'] = $item->product_name
-                    ?? $this->nameFromUrl($input['product_url'] ?? null)
-                    ?? strtok($content['seo_title'] ?? '', ' |');
-            }
+            $input['product_name'] = $content['product_name']
+                ?? $input['product_name']
+                ?? $item->product_name
+                ?? $this->nameFromUrl($input['product_url'] ?? null)
+                ?? strtok($content['seo_title'] ?? '', ' |');
 
             $content = $this->optimizer->optimize($content, [
                 'product_name' => $input['product_name'],

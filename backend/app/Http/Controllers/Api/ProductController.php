@@ -57,13 +57,13 @@ class ProductController extends Controller
             return response()->json(['message' => $e->getMessage()], 422);
         }
 
-        if (empty($validated['product_name'])) {
-            $validated['product_name'] = $this->nameFromUrl($validated['product_url'] ?? null)
-                ?? strtok($content['seo_title'] ?? '', ' |');
-        }
+        $validated['product_name'] = $content['product_name']
+            ?? $validated['product_name']
+            ?? $this->nameFromUrl($validated['product_url'] ?? null)
+            ?? strtok($content['seo_title'] ?? '', ' |');
 
         $content = $this->optimizer->optimize($content, [
-            'product_name' => $validated['product_name'] ?? $this->nameFromUrl($validated['product_url'] ?? null),
+            'product_name' => $validated['product_name'],
             'category' => $validated['category'] ?? 'General',
             'target_country' => $validated['target_country'],
             'tone' => $validated['tone'],
