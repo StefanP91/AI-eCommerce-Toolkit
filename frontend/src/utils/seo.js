@@ -30,7 +30,9 @@ function upsertLink(rel, href) {
  * Set document title + meta/OG/canonical for the current public page.
  * Restores homepage defaults on unmount so SPA navigations do not leak tags.
  */
-export function usePageSeo({ title, description, path, image = `${SITE_ORIGIN}/logo-horizontal.png` }) {
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
+
+export function usePageSeo({ title, description, path, image = DEFAULT_OG_IMAGE }) {
   useEffect(() => {
     const fullTitle = title || DEFAULT_TITLE;
     const fullDescription = description || DEFAULT_DESCRIPTION;
@@ -44,6 +46,8 @@ export function usePageSeo({ title, description, path, image = `${SITE_ORIGIN}/l
     upsertMeta('property', 'og:description', fullDescription);
     upsertMeta('property', 'og:url', canonical);
     upsertMeta('property', 'og:image', image);
+    upsertMeta('property', 'og:image:width', '1200');
+    upsertMeta('property', 'og:image:height', '630');
     upsertMeta('property', 'og:type', 'website');
 
     upsertMeta('name', 'twitter:title', fullTitle);
@@ -57,10 +61,12 @@ export function usePageSeo({ title, description, path, image = `${SITE_ORIGIN}/l
       upsertMeta('property', 'og:title', DEFAULT_TITLE);
       upsertMeta('property', 'og:description', DEFAULT_DESCRIPTION);
       upsertMeta('property', 'og:url', `${SITE_ORIGIN}/`);
-      upsertMeta('property', 'og:image', `${SITE_ORIGIN}/logo-horizontal.png`);
+      upsertMeta('property', 'og:image', DEFAULT_OG_IMAGE);
+      upsertMeta('property', 'og:image:width', '1200');
+      upsertMeta('property', 'og:image:height', '630');
       upsertMeta('name', 'twitter:title', DEFAULT_TITLE);
       upsertMeta('name', 'twitter:description', DEFAULT_DESCRIPTION);
-      upsertMeta('name', 'twitter:image', `${SITE_ORIGIN}/logo-horizontal.png`);
+      upsertMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     };
   }, [title, description, path, image]);
 }
