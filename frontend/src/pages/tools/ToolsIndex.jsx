@@ -8,7 +8,7 @@ const PATH = '/tools';
 
 export default function ToolsIndex() {
   usePageSeo({
-    title: 'Free Ecommerce SEO Tools — AI Commerce Suite',
+    title: 'Free Ecommerce SEO Tools - AI Commerce Suite',
     description:
       'Free AI ecommerce SEO tools: Shopify product description generator, WooCommerce SEO tool, bulk product SEO CSV, meta title generator, and product schema markup.',
     path: PATH,

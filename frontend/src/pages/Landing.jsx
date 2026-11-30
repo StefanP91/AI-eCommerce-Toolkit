@@ -1,12 +1,14 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
-import { Container, Row, Col, Button, Card, Badge } from 'react-bootstrap';
+import { Accordion, Container, Row, Col, Button, Card, Badge } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import { PLANS } from '../constants/plans';
 import LandingNavbar from '../components/LandingNavbar';
 import BeforeAfterCompare from '../components/BeforeAfterCompare';
 import LoginModal from '../components/auth/LoginModal';
 import RegisterModal from '../components/auth/RegisterModal';
+import { TOOL_INDEX } from './tools/toolPages';
+import { usePageSeo } from '../utils/seo';
 
 const FEATURES = [
   {
@@ -49,12 +51,128 @@ const STEPS = [
 
 const AUDIENCE = ['Shopify sellers', 'WooCommerce stores', 'BigCommerce', 'Amazon & Etsy', 'Dropshippers', 'SEO agencies'];
 
+const TRUST_POINTS = [
+  'No credit card to start',
+  'Free plan included',
+  'Works with Shopify & WooCommerce',
+  'Cancel Pro anytime',
+];
+
+const USE_CASES = [
+  {
+    title: 'Shopify sellers',
+    text: 'Rewrite thin product pages with SEO titles, descriptions, meta tags, and FAQs ready to paste into Shopify Admin.',
+    to: '/tools/shopify-product-description-generator',
+    linkLabel: 'Shopify description generator',
+  },
+  {
+    title: 'WooCommerce stores',
+    text: 'Improve product page SEO for WordPress catalogs - better titles, copy, and meta fields for Yoast or Rank Math workflows.',
+    to: '/tools/woocommerce-seo-tool',
+    linkLabel: 'WooCommerce SEO tool',
+  },
+  {
+    title: 'Catalog & bulk sellers',
+    text: 'Upload CSV or Excel, optimize up to 100 products at once, and download SEO-ready files for import.',
+    to: '/tools/bulk-product-seo-csv',
+    linkLabel: 'Bulk product SEO CSV',
+  },
+  {
+    title: 'SEO & agency workflows',
+    text: 'Generate meta titles, descriptions, and Product schema markup faster for client stores and audits.',
+    to: '/tools/ai-meta-title-generator',
+    linkLabel: 'AI meta title generator',
+  },
+];
+
+const PLATFORMS = [
+  'Shopify',
+  'WooCommerce',
+  'BigCommerce',
+  'Wix',
+  'Magento',
+  'Squarespace',
+  'Amazon',
+  'Etsy',
+];
+
+const EXPORT_OPTIONS = [
+  {
+    title: 'Copy & paste',
+    text: 'Copy titles, descriptions, meta fields, and FAQs straight into your product editor.',
+  },
+  {
+    title: 'CSV & Excel',
+    text: 'Download optimized catalogs for bulk import into Shopify, WooCommerce, and other stores.',
+  },
+  {
+    title: 'JSON export',
+    text: 'Export structured product content for custom workflows, apps, or developer handoff.',
+  },
+  {
+    title: 'Schema markup',
+    text: 'Generate JSON-LD Product schema you can paste into themes or SEO apps.',
+  },
+];
+
+const HOME_FAQS = [
+  {
+    q: 'Is AI Commerce Suite free to start?',
+    a: 'Yes. The Free plan includes daily AI generations and core tools with no credit card required. Upgrade to Pro when you need unlimited usage and store SEO overview.',
+  },
+  {
+    q: 'Do I need a credit card to sign up?',
+    a: 'No. You can create a free account and start generating product SEO content without entering payment details.',
+  },
+  {
+    q: 'Does it work with Shopify and WooCommerce?',
+    a: 'Yes. Generate content and paste it into your store, export CSV/Excel for imports, or use our Shopify app and store tools for deeper workflows.',
+  },
+  {
+    q: 'Can I optimize many products at once?',
+    a: 'Yes. Bulk Upload supports CSV or Excel files so you can generate optimized SEO content for up to 100 products per run.',
+  },
+  {
+    q: 'What can I export?',
+    a: 'You can copy content directly, or export to TXT, CSV, Excel, and JSON. Schema Generator also creates JSON-LD markup for product pages.',
+  },
+];
+
 export default function Landing() {
   const { user, loading } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [registerPlan, setRegisterPlan] = useState('free');
+
+  usePageSeo({
+    title: 'AI Commerce Suite - AI Product Descriptions & Ecommerce SEO Tools',
+    description:
+      'Generate SEO product descriptions, titles, meta tags, translations, and schema for Shopify, WooCommerce, and more. Free AI ecommerce toolkit - no credit card required.',
+    path: '/',
+  });
+
+  useEffect(() => {
+    const id = 'ld-home-faq';
+    document.getElementById(id)?.remove();
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = id;
+    el.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: HOME_FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+    document.head.appendChild(el);
+    return () => el.remove();
+  }, []);
 
   const clearAuthParams = useCallback(() => {
     const next = new URLSearchParams(searchParams);
@@ -138,18 +256,23 @@ export default function Landing() {
               </h1>
               <p className="landing-hero-lead">
                 Stop spending days writing product copy. AI Commerce Suite generates descriptions,
-                SEO titles, meta tags, translations, and schema markup — then exports everything
+                SEO titles, meta tags, translations, and schema markup - then exports everything
                 ready for your store.
               </p>
-              <div className="d-flex flex-wrap gap-3">
+              <div className="landing-hero-actions">
                 <Button variant="primary" size="lg" onClick={() => openRegister('free')}>
-                  Start Free — No Card Required
+                  Start Free - No Card Required
                 </Button>
-                <Button variant="outline-light" size="lg" onClick={openLogin}>
-                  Sign In
+                <Button as={Link} to="/pricing" variant="outline-light" size="lg">
+                  See Pricing
                 </Button>
               </div>
-              <div className="landing-audience mt-4">
+              <ul className="landing-trust-list">
+                {TRUST_POINTS.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="landing-audience">
                 {AUDIENCE.map((item) => (
                   <span key={item} className="landing-audience-tag">{item}</span>
                 ))}
@@ -164,7 +287,7 @@ export default function Landing() {
                     <span className="landing-score-circle">92</span>
                     <div>
                       <strong>SEO Score</strong>
-                      <div className="text-muted small">Title, meta, keywords, alt text — optimized</div>
+                      <div className="text-muted small">Title, meta, keywords, alt text - optimized</div>
                     </div>
                   </div>
                   <ul className="landing-preview-list small text-muted mb-0">
@@ -173,6 +296,9 @@ export default function Landing() {
                     <li>JSON-LD schema ready to paste</li>
                     <li>Export to CSV, Excel, or JSON</li>
                   </ul>
+                  <p className="small text-muted mb-0 mt-3">
+                    Example preview - generate real content after you start free.
+                  </p>
                 </Card.Body>
               </Card>
             </Col>
@@ -180,6 +306,17 @@ export default function Landing() {
           </Container>
         </section>
       </div>
+
+      <section className="landing-platforms" aria-label="Supported platforms">
+        <Container>
+          <p className="landing-platforms-label mb-3">Built for sellers on</p>
+          <div className="landing-platforms-row">
+            {PLATFORMS.map((name) => (
+              <span key={name} className="landing-platform-chip">{name}</span>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       <section id="before-after" className="landing-section landing-section-alt">
         <Container>
@@ -198,7 +335,7 @@ export default function Landing() {
           <div className="text-center mb-5 landing-section-header">
             <h2>Everything you need to list products faster</h2>
             <p className="text-muted mb-0">
-              One toolkit for product content, SEO, translations, and bulk workflows — not another generic AI chat.
+              One toolkit for product content, SEO, translations, and bulk workflows - not another generic AI chat.
             </p>
           </div>
           <Row className="g-4">
@@ -217,7 +354,44 @@ export default function Landing() {
         </Container>
       </section>
 
-      <section className="landing-section landing-section-alt">
+      <section id="seo-tools" className="landing-section landing-section-alt">
+        <Container>
+          <div className="text-center mb-5 landing-section-header">
+            <h2>Free SEO tools for ecommerce sellers</h2>
+            <p className="text-muted mb-0">
+              Keyword-focused pages for Shopify descriptions, WooCommerce SEO, bulk CSV optimization,
+              meta titles, and product schema - start free.
+            </p>
+          </div>
+          <Row className="g-4">
+            {TOOL_INDEX.map((tool) => (
+              <Col key={tool.path} md={6} lg={4}>
+                <Card className="landing-feature-card border-0 shadow-sm h-100">
+                  <Card.Body className="p-4 d-flex flex-column">
+                    <h5 className="mb-2">
+                      <Link to={tool.path} className="text-decoration-none stretched-link">
+                        {tool.title}
+                      </Link>
+                    </h5>
+                    <p className="text-muted mb-3 flex-grow-1">{tool.blurb}</p>
+                    <span className="small text-primary fw-semibold">Learn more →</span>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+          <div className="text-center mt-4 d-flex flex-wrap justify-content-center gap-3">
+            <Button variant="primary" onClick={() => openRegister('free')}>
+              Start Free
+            </Button>
+            <Button as={Link} to="/tools" variant="outline-primary">
+              View all SEO tools
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      <section className="landing-section">
         <Container>
           <Row className="align-items-center g-5">
             <Col lg={5}>
@@ -243,11 +417,63 @@ export default function Landing() {
         </Container>
       </section>
 
-      <section id="pricing" className="landing-section">
+      <section id="export" className="landing-section landing-section-alt">
+        <Container>
+          <div className="text-center mb-5 landing-section-header">
+            <h2>Export and publish your way</h2>
+            <p className="text-muted mb-0">
+              Generate once, then move content into your store with copy-paste or file export - no locked-in format.
+            </p>
+          </div>
+          <Row className="g-4">
+            {EXPORT_OPTIONS.map((item) => (
+              <Col key={item.title} md={6} lg={3}>
+                <Card className="landing-feature-card border-0 shadow-sm h-100">
+                  <Card.Body className="p-4">
+                    <h3 className="h5 mb-2">{item.title}</h3>
+                    <p className="text-muted mb-0">{item.text}</p>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+      </section>
+
+      <section id="use-cases" className="landing-section">
+        <Container>
+          <div className="text-center mb-5 landing-section-header">
+            <h2>Who it&apos;s for</h2>
+            <p className="text-muted mb-0">
+              Built for sellers and teams who need better product SEO content without hiring a copywriter for every SKU.
+            </p>
+          </div>
+          <Row className="g-4">
+            {USE_CASES.map((item) => (
+              <Col key={item.title} md={6}>
+                <Card className="landing-feature-card border-0 shadow-sm h-100">
+                  <Card.Body className="p-4 d-flex flex-column">
+                    <h3 className="h5 mb-2">{item.title}</h3>
+                    <p className="text-muted flex-grow-1 mb-3">{item.text}</p>
+                    <Link to={item.to} className="small fw-semibold text-decoration-none">
+                      {item.linkLabel} →
+                    </Link>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+      </section>
+
+      <section id="pricing" className="landing-section landing-section-alt">
         <Container>
           <div className="text-center mb-5 landing-section-header">
             <h2>Simple, transparent pricing</h2>
-            <p className="text-muted mb-0">Start free. Upgrade when you need unlimited AI power.</p>
+            <p className="text-muted mb-0">
+              Start free with no credit card. Upgrade to Pro anytime for unlimited AI generations
+              and store SEO overview - cancel whenever you want.
+            </p>
           </div>
           <Row className="g-4 justify-content-center">
             {Object.values(PLANS).map((plan) => (
@@ -284,7 +510,7 @@ export default function Landing() {
                       className="w-100"
                       onClick={() => openRegister(plan.id)}
                     >
-                      {plan.id === 'free' ? 'Get Started Free' : 'Choose Pro'}
+                      {plan.id === 'free' ? 'Start Free - No Card Required' : 'Choose Pro'}
                     </Button>
                   </Card.Body>
                 </Card>
@@ -294,15 +520,38 @@ export default function Landing() {
         </Container>
       </section>
 
+      <section id="faq" className="landing-section">
+        <Container style={{ maxWidth: 800 }}>
+          <div className="text-center mb-5 landing-section-header">
+            <h2>Frequently asked questions</h2>
+            <p className="text-muted mb-0">Quick answers before you start free.</p>
+          </div>
+          <Accordion>
+            {HOME_FAQS.map((item, index) => (
+              <Accordion.Item eventKey={String(index)} key={item.q}>
+                <Accordion.Header>{item.q}</Accordion.Header>
+                <Accordion.Body>{item.a}</Accordion.Body>
+              </Accordion.Item>
+            ))}
+          </Accordion>
+        </Container>
+      </section>
+
       <section className="landing-cta">
         <Container className="text-center">
           <h2 className="mb-3">Ready to speed up your product listings?</h2>
           <p className="landing-cta-lead mb-4">
             Join eCommerce sellers using AI Commerce Suite to create SEO-ready content in seconds.
+            No credit card required.
           </p>
-          <Button variant="light" size="lg" className="fw-semibold" onClick={() => openRegister('free')}>
-            Create Free Account
-          </Button>
+          <div className="d-flex flex-wrap justify-content-center gap-3">
+            <Button variant="light" size="lg" className="fw-semibold" onClick={() => openRegister('free')}>
+              Create Free Account
+            </Button>
+            <Button as={Link} to="/pricing" variant="outline-light" size="lg">
+              Compare Plans
+            </Button>
+          </div>
         </Container>
       </section>
 

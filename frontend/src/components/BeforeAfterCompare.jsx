@@ -98,7 +98,7 @@ function CompareSlider({ split, onChange, afterLabel, className = '', showHint, 
 
       {showHint && (
         <div className="ba-drag-hint" style={{ left: `${split}%` }}>
-          Drag to compare
+          Swipe to compare
         </div>
       )}
 

@@ -10,6 +10,7 @@ import {
   trackPurchase,
   trackUpgradeClick,
 } from '../utils/analytics';
+import { usePageSeo } from '../utils/seo';
 
 export default function Pricing() {
   const { user, refreshUser } = useAuth();
@@ -21,6 +22,13 @@ export default function Pricing() {
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const isPro = user?.plan === 'pro';
+
+  usePageSeo({
+    title: 'Pricing - Free & Pro Plans | AI Commerce Suite',
+    description:
+      'AI Commerce Suite pricing: start free with daily AI generations, or go Pro for $19/mo with unlimited generations, store SEO overview, and priority support.',
+    path: '/pricing',
+  });
 
   useEffect(() => {
     if (!user) {
@@ -123,7 +131,8 @@ export default function Pricing() {
       <div className="text-center mb-5">
         <h1 className="h3 mb-2">Choose Your Plan</h1>
         <p className="text-muted mb-0">
-          Scale your eCommerce content with AI — start free, upgrade when you need more.
+          Scale your eCommerce content with AI - start free with no credit card, upgrade when you need more.
+          Pro can be canceled anytime.
         </p>
       </div>
 
@@ -237,7 +246,7 @@ export default function Pricing() {
                             Redirecting…
                           </>
                         ) : billingReady ? (
-                          'Upgrade to Pro — $19/mo'
+                          'Upgrade to Pro - $19/mo'
                         ) : (
                           'Billing not configured'
                         )}
@@ -246,7 +255,7 @@ export default function Pricing() {
                   ) : !user ? (
                     <Link to="/register?plan=free" className="w-100">
                       <Button variant="outline-primary" className="w-100">
-                        Start Free
+                        Start Free - No Card Required
                       </Button>
                     </Link>
                   ) : (

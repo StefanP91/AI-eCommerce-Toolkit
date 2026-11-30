@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 const SITE_ORIGIN = 'https://aiecommercesuite.com';
-const DEFAULT_TITLE = 'AI Commerce Suite — AI Tools for eCommerce Sellers';
+const DEFAULT_TITLE = 'AI Commerce Suite - AI Tools for eCommerce Sellers';
 const DEFAULT_DESCRIPTION =
   'AI Commerce Suite helps eCommerce sellers create SEO-optimized product descriptions, titles, meta tags, translations, and schema markup in seconds. Built for Shopify, WooCommerce, BigCommerce, and more.';
 

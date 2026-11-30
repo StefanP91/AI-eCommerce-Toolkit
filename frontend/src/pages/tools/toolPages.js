@@ -23,11 +23,11 @@ export const TOOL_PAGES = {
     path: TOOL_PATHS.shopify,
     breadcrumb: 'Shopify Product Description Generator',
     h1: 'Shopify Product Description Generator',
-    title: 'Shopify Product Description Generator (AI) — AI Commerce Suite',
+    title: 'Shopify Product Description Generator (AI) - AI Commerce Suite',
     description:
       'Generate SEO-optimized Shopify product descriptions, titles, meta tags, and FAQs in seconds. Free AI product description generator for Shopify sellers.',
     intro:
-      'Stop rewriting the same thin Shopify listings by hand. Generate SEO-ready product titles, descriptions, meta tags, and FAQs with AI — then paste them into your store in minutes.',
+      'Stop rewriting the same thin Shopify listings by hand. Generate SEO-ready product titles, descriptions, meta tags, and FAQs with AI - then paste them into your store in minutes.',
     benefits: [
       'SEO product titles tuned for Shopify search and Google',
       'Long-form descriptions and short blurbs ready to paste',
@@ -57,7 +57,7 @@ export const TOOL_PAGES = {
     faqs: [
       {
         q: 'Is this Shopify product description generator free?',
-        a: 'Yes. You can start on the Free plan with daily AI generations — no credit card required. Upgrade to Pro when you need unlimited usage or store SEO overview tools.',
+        a: 'Yes. You can start on the Free plan with daily AI generations - no credit card required. Upgrade to Pro when you need unlimited usage or store SEO overview tools.',
       },
       {
         q: 'Does it work with my existing Shopify store?',
@@ -86,7 +86,7 @@ export const TOOL_PAGES = {
     path: TOOL_PATHS.woocommerce,
     breadcrumb: 'WooCommerce SEO Tool',
     h1: 'WooCommerce SEO Tool for Product Pages',
-    title: 'WooCommerce SEO Tool — AI Product Page Optimizer | AI Commerce Suite',
+    title: 'WooCommerce SEO Tool - AI Product Page Optimizer | AI Commerce Suite',
     description:
       'WooCommerce SEO tool to optimize product titles, descriptions, meta tags, and keywords with AI. Improve WooCommerce product page SEO faster.',
     intro:
@@ -116,7 +116,7 @@ export const TOOL_PAGES = {
       },
     ],
     ctaTitle: 'Optimize your WooCommerce product SEO',
-    ctaText: 'Start free and improve your next product page in minutes — no credit card required.',
+    ctaText: 'Start free and improve your next product page in minutes - no credit card required.',
     faqs: [
       {
         q: 'What does this WooCommerce SEO tool optimize?',
@@ -149,7 +149,7 @@ export const TOOL_PAGES = {
     path: TOOL_PATHS.bulk,
     breadcrumb: 'Bulk Product SEO CSV',
     h1: 'Bulk Product SEO CSV Optimizer',
-    title: 'Bulk Product SEO CSV Tool — Optimize Catalogs with AI | AI Commerce Suite',
+    title: 'Bulk Product SEO CSV Tool - Optimize Catalogs with AI | AI Commerce Suite',
     description:
       'Bulk optimize product SEO from CSV or Excel. Generate titles, descriptions, and meta tags for up to 100 products and download an optimized CSV.',
     intro:
@@ -191,7 +191,7 @@ export const TOOL_PAGES = {
       },
       {
         q: 'Which stores can import the optimized CSV?',
-        a: 'Any platform that accepts CSV product imports — including Shopify, WooCommerce, and many marketplaces — as long as you map the columns correctly.',
+        a: 'Any platform that accepts CSV product imports - including Shopify, WooCommerce, and many marketplaces - as long as you map the columns correctly.',
       },
       {
         q: 'Do I need developer help for bulk SEO CSV updates?',
@@ -212,7 +212,7 @@ export const TOOL_PAGES = {
     path: TOOL_PATHS.meta,
     breadcrumb: 'AI Meta Title Generator',
     h1: 'AI Meta Title & Meta Description Generator',
-    title: 'AI Meta Title Generator for Ecommerce — AI Commerce Suite',
+    title: 'AI Meta Title Generator for Ecommerce - AI Commerce Suite',
     description:
       'Generate SEO meta titles and meta descriptions for ecommerce product pages with AI. Free AI meta title generator with Google-style preview.',
     intro:
@@ -225,7 +225,7 @@ export const TOOL_PAGES = {
       'Pair with full product generator or bulk CSV for larger catalogs',
     ],
     compareIntro:
-      'Weak listing presentation vs. clearer SEO messaging — the same quality jump you want in meta titles and snippets.',
+      'Weak listing presentation vs. clearer SEO messaging - the same quality jump you want in meta titles and snippets.',
     showCompare: true,
     steps: [
       {
@@ -275,7 +275,7 @@ export const TOOL_PAGES = {
     path: TOOL_PATHS.schema,
     breadcrumb: 'Product Schema Generator',
     h1: 'Product Schema Markup Generator (JSON-LD)',
-    title: 'Product Schema Generator — JSON-LD for Ecommerce SEO | AI Commerce Suite',
+    title: 'Product Schema Generator - JSON-LD for Ecommerce SEO | AI Commerce Suite',
     description:
       'Generate Product schema markup (JSON-LD) for ecommerce SEO. Free product schema generator for richer Google search results.',
     intro:
@@ -366,3 +366,4 @@ export const TOOL_INDEX = [
     blurb: 'Generate JSON-LD Product schema markup for ecommerce pages.',
   },
 ];
+
