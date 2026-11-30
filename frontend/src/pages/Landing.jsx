@@ -314,7 +314,7 @@ export default function Landing() {
               <span>AI Commerce Suite</span>
             </div>
             <div className="landing-footer-links">
-              <Link to="/tools/shopify-product-description-generator">Shopify generator</Link>
+              <Link to="/tools">SEO tools</Link>
               <Link to="/privacy">Privacy</Link>
               <Link to="/terms">Terms</Link>
               <button type="button" className="btn btn-link p-0 landing-footer-link-btn" onClick={openLogin}>

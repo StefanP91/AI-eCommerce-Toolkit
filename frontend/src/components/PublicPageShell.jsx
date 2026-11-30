@@ -17,6 +17,7 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
           <Navbar.Collapse id="public-nav">
             <Nav className="ms-auto align-items-lg-center gap-lg-2">
               <Nav.Link as={Link} to="/">Home</Nav.Link>
+              <Nav.Link as={Link} to="/tools">SEO Tools</Nav.Link>
               <Nav.Link as={Link} to="/pricing">Pricing</Nav.Link>
               {user ? (
                 <Button as={Link} to="/dashboard" variant="primary" size="sm" className="ms-lg-2">
@@ -45,7 +46,7 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/pricing">Pricing</Link>
-            <Link to="/tools/shopify-product-description-generator">Shopify generator</Link>
+            <Link to="/tools">SEO tools</Link>
           </div>
           <div className="text-center">© {new Date().getFullYear()} AI Commerce Suite. All rights reserved.</div>
         </Container>
