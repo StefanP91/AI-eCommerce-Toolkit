@@ -26,6 +26,7 @@ import TermsOfService from './pages/TermsOfService';
 import Support from './pages/Support';
 import StoreOverview from './pages/StoreOverview';
 import Landing from './pages/Landing';
+import ShopifyProductDescriptionGenerator from './pages/tools/ShopifyProductDescriptionGenerator';
 import PageVisitTracker from './components/PageVisitTracker';
 import AnalyticsTracker from './components/AnalyticsTracker';
 
@@ -43,6 +44,10 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route
+            path="/tools/shopify-product-description-generator"
+            element={<ShopifyProductDescriptionGenerator />}
+          />
           <Route path="/" element={<Landing />} />
 
           <Route element={<DashboardLayout />}>

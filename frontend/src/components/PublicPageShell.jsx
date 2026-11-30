@@ -45,6 +45,7 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/pricing">Pricing</Link>
+            <Link to="/tools/shopify-product-description-generator">Shopify generator</Link>
           </div>
           <div className="text-center">© {new Date().getFullYear()} AI Commerce Suite. All rights reserved.</div>
         </Container>
