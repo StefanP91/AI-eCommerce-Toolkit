@@ -406,6 +406,81 @@ body {
   margin-bottom: 0.35rem;
 }
 
+.landing-screenshot-card {
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.landing-screenshot-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.landing-screenshot-trigger:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+.landing-screenshot-frame {
+  background: #e9ecef;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.landing-screenshot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.landing-screenshot-trigger:hover .landing-screenshot-frame img,
+.landing-screenshot-trigger:focus-visible .landing-screenshot-frame img {
+  transform: scale(1.03);
+}
+
+.landing-screenshot-lightbox .modal-dialog {
+  max-width: min(1200px, 96vw);
+  margin: 0.75rem auto;
+}
+
+.landing-screenshot-lightbox-content {
+  background: #111827;
+  border: 0;
+  border-radius: 0.75rem;
+}
+
+.landing-screenshot-lightbox .modal-body {
+  overflow: visible;
+}
+
+.landing-screenshot-lightbox .btn-close {
+  filter: invert(1) grayscale(100%);
+  opacity: 0.85;
+}
+
+.landing-screenshot-lightbox-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(82vh, 920px);
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  background: #0b1220;
+}
+
 .landing-platforms {
   background: #fff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);

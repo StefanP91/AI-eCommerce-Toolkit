@@ -1,20 +1,44 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
-import { Accordion, Container, Row, Col, Button, Card, Badge } from 'react-bootstrap';
+import { Accordion, Container, Row, Col, Button, Card, Badge, Modal } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import { PLANS } from '../constants/plans';
 import LandingNavbar from '../components/LandingNavbar';
 import BeforeAfterCompare from '../components/BeforeAfterCompare';
+import LandingTryDemo from '../components/LandingTryDemo';
 import LoginModal from '../components/auth/LoginModal';
 import RegisterModal from '../components/auth/RegisterModal';
 import { TOOL_INDEX } from './tools/toolPages';
 import { usePageSeo } from '../utils/seo';
+
+const APP_SCREENSHOTS = [
+  {
+    src: '/marketing/dashboard.png',
+    title: 'Dashboard',
+    caption: 'Credits, recent work, and quick access to every SEO tool.',
+  },
+  {
+    src: '/marketing/generator.png',
+    title: 'AI Generator',
+    caption: 'Generate titles, descriptions, meta fields, and FAQs in one flow.',
+  },
+  {
+    src: '/marketing/bulk-upload.png',
+    title: 'Bulk Upload',
+    caption: 'Optimize many products from CSV or Excel, then download results.',
+  },
+];
 
 const FEATURES = [
   {
     icon: '✨',
     title: 'AI Product Generator',
     description: 'Full descriptions, SEO titles, bullet points, and FAQs from a product name, URL, or manual input.',
+  },
+  {
+    icon: '🛍️',
+    title: 'Shopify App Integration',
+    description: 'Install our Shopify app and optimize titles, descriptions, and SEO meta directly inside Shopify Admin - no copy-paste needed.',
   },
   {
     icon: '🔍',
@@ -49,19 +73,26 @@ const STEPS = [
   { step: '3', title: 'Generate & export', text: 'Get SEO-ready content in seconds and export to your store workflow.' },
 ];
 
-const AUDIENCE = ['Shopify sellers', 'WooCommerce stores', 'BigCommerce', 'Amazon & Etsy', 'Dropshippers', 'SEO agencies'];
+const AUDIENCE = [
+  'Shopify sellers',
+  'WooCommerce stores',
+  'Custom web shops',
+  'BigCommerce',
+  'Amazon & Etsy',
+  'SEO agencies',
+];
 
 const TRUST_POINTS = [
   'No credit card to start',
   'Free plan included',
-  'Works with Shopify & WooCommerce',
-  'Cancel Pro anytime',
+  'Direct Shopify app integration',
+  'WooCommerce & custom shops too',
 ];
 
 const USE_CASES = [
   {
     title: 'Shopify sellers',
-    text: 'Rewrite thin product pages with SEO titles, descriptions, meta tags, and FAQs ready to paste into Shopify Admin.',
+    text: 'Use our Shopify app to optimize products inside Shopify Admin, or generate SEO titles, descriptions, meta tags, and FAQs from the web toolkit.',
     to: '/tools/shopify-product-description-generator',
     linkLabel: 'Shopify description generator',
   },
@@ -70,6 +101,12 @@ const USE_CASES = [
     text: 'Improve product page SEO for WordPress catalogs - better titles, copy, and meta fields for Yoast or Rank Math workflows.',
     to: '/tools/woocommerce-seo-tool',
     linkLabel: 'WooCommerce SEO tool',
+  },
+  {
+    title: 'Custom web shops',
+    text: 'Optimize any custom or in-house storefront - generate SEO content once, then paste or export into your own product admin.',
+    to: '/tools/bulk-product-seo-csv',
+    linkLabel: 'Bulk product SEO CSV',
   },
   {
     title: 'Catalog & bulk sellers',
@@ -86,8 +123,9 @@ const USE_CASES = [
 ];
 
 const PLATFORMS = [
-  'Shopify',
+  'Shopify app',
   'WooCommerce',
+  'Custom shops',
   'BigCommerce',
   'Wix',
   'Magento',
@@ -98,6 +136,10 @@ const PLATFORMS = [
 
 const EXPORT_OPTIONS = [
   {
+    title: 'Shopify app',
+    text: 'Optimize and apply SEO content directly to Shopify products from inside Shopify Admin.',
+  },
+  {
     title: 'Copy & paste',
     text: 'Copy titles, descriptions, meta fields, and FAQs straight into your product editor.',
   },
@@ -106,12 +148,8 @@ const EXPORT_OPTIONS = [
     text: 'Download optimized catalogs for bulk import into Shopify, WooCommerce, and other stores.',
   },
   {
-    title: 'JSON export',
-    text: 'Export structured product content for custom workflows, apps, or developer handoff.',
-  },
-  {
-    title: 'Schema markup',
-    text: 'Generate JSON-LD Product schema you can paste into themes or SEO apps.',
+    title: 'JSON & schema',
+    text: 'Export structured product content or JSON-LD Product schema for custom workflows and themes.',
   },
 ];
 
@@ -125,8 +163,12 @@ const HOME_FAQS = [
     a: 'No. You can create a free account and start generating product SEO content without entering payment details.',
   },
   {
-    q: 'Does it work with Shopify and WooCommerce?',
-    a: 'Yes. Generate content and paste it into your store, export CSV/Excel for imports, or use our Shopify app and store tools for deeper workflows.',
+    q: 'Does it work with Shopify, WooCommerce, and custom shops?',
+    a: 'Yes. Shopify has a direct app integration so you can optimize products inside Shopify Admin. WooCommerce and custom shops work via copy-paste or CSV/Excel export.',
+  },
+  {
+    q: 'Is there a Shopify app?',
+    a: 'Yes. AI Commerce Suite has a Shopify app for optimizing titles, descriptions, and SEO meta directly in Shopify Admin - alongside the web toolkit for any store.',
   },
   {
     q: 'Can I optimize many products at once?',
@@ -144,6 +186,7 @@ export default function Landing() {
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [registerPlan, setRegisterPlan] = useState('free');
+  const [lightboxShot, setLightboxShot] = useState(null);
 
   usePageSeo({
     title: 'AI Commerce Suite - AI Product Descriptions & Ecommerce SEO Tools',
@@ -330,6 +373,78 @@ export default function Landing() {
         </Container>
       </section>
 
+      <section id="try-demo" className="landing-section">
+        <Container>
+          <div className="text-center mb-5 landing-section-header">
+            <h2>Try it free - no account needed</h2>
+            <p className="text-muted mb-0">
+              Generate 1 sample product listing instantly. No AI on this preview - sign up for real generations.
+            </p>
+          </div>
+          <LandingTryDemo onOpenRegister={openRegister} />
+        </Container>
+      </section>
+
+      <section id="inside-app" className="landing-section landing-section-alt">
+        <Container>
+          <div className="text-center mb-5 landing-section-header">
+            <h2>Inside the app</h2>
+            <p className="text-muted mb-0">
+              Real screens from the dashboard - see what you get after you start free.
+            </p>
+          </div>
+          <Row className="g-4">
+            {APP_SCREENSHOTS.map((shot) => (
+              <Col md={4} key={shot.src}>
+                <Card className="border-0 shadow-sm h-100 landing-screenshot-card">
+                  <button
+                    type="button"
+                    className="landing-screenshot-trigger"
+                    onClick={() => setLightboxShot(shot)}
+                    aria-label={`View ${shot.title} full size`}
+                  >
+                    <div className="landing-screenshot-frame">
+                      <img src={shot.src} alt={shot.title} loading="lazy" />
+                    </div>
+                  </button>
+                  <Card.Body className="p-3">
+                    <h3 className="h6 mb-1">{shot.title}</h3>
+                    <p className="small text-muted mb-0">{shot.caption}</p>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+      </section>
+
+      <Modal
+        show={!!lightboxShot}
+        onHide={() => setLightboxShot(null)}
+        centered
+        size="xl"
+        className="landing-screenshot-lightbox"
+        contentClassName="landing-screenshot-lightbox-content"
+      >
+        <Modal.Header closeButton closeVariant="white" className="border-0">
+          <Modal.Title className="h6 mb-0 text-white">
+            {lightboxShot?.title}
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body className="pt-0 pb-4 px-3 px-md-4">
+          {lightboxShot && (
+            <img
+              src={lightboxShot.src}
+              alt={lightboxShot.title}
+              className="landing-screenshot-lightbox-img"
+            />
+          )}
+          {lightboxShot?.caption && (
+            <p className="small text-white-50 text-center mb-0 mt-3">{lightboxShot.caption}</p>
+          )}
+        </Modal.Body>
+      </Modal>
+
       <section id="features" className="landing-section">
         <Container>
           <div className="text-center mb-5 landing-section-header">
@@ -445,7 +560,7 @@ export default function Landing() {
           <div className="text-center mb-5 landing-section-header">
             <h2>Who it&apos;s for</h2>
             <p className="text-muted mb-0">
-              Built for sellers and teams who need better product SEO content without hiring a copywriter for every SKU.
+              Built for Shopify, WooCommerce, custom web shops, and teams who need better product SEO without hiring a copywriter for every SKU.
             </p>
           </div>
           <Row className="g-4">

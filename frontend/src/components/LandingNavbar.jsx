@@ -35,6 +35,8 @@ export default function LandingNavbar({ onOpenLogin, onOpenRegister }) {
         <Navbar.Collapse id="landing-nav">
           <Nav className="ms-auto align-items-lg-center gap-lg-2">
             <Nav.Link href="#before-after" onClick={closeMenu}>Before & After</Nav.Link>
+            <Nav.Link href="#try-demo" onClick={closeMenu}>Try demo</Nav.Link>
+            <Nav.Link href="#inside-app" onClick={closeMenu}>Inside app</Nav.Link>
             <Nav.Link href="#features" onClick={closeMenu}>Features</Nav.Link>
             <Nav.Link href="#seo-tools" onClick={closeMenu}>SEO Tools</Nav.Link>
             <Nav.Link href="#use-cases" onClick={closeMenu}>Who it&apos;s for</Nav.Link>
