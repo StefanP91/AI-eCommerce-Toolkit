@@ -23,6 +23,8 @@ import Pricing from './pages/Pricing';
 import Admin from './pages/Admin';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
+import About from './pages/About';
+import Contact from './pages/Contact';
 import Support from './pages/Support';
 import StoreOverview from './pages/StoreOverview';
 import Landing from './pages/Landing';
@@ -48,6 +50,8 @@ export default function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/tools" element={<ToolsIndex />} />
           <Route

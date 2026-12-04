@@ -43,10 +43,13 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
       <footer className="border-top bg-white py-3 mt-auto">
         <Container style={{ maxWidth }} className="small text-muted">
           <div className="d-flex flex-wrap justify-content-center gap-3 mb-2">
+            <Link to="/about">About</Link>
+            <Link to="/contact">Contact</Link>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/pricing">Pricing</Link>
             <Link to="/tools">SEO tools</Link>
+            <a href="mailto:hello@aiecommercesuite.com">hello@aiecommercesuite.com</a>
           </div>
           <div className="text-center">© {new Date().getFullYear()} AI Commerce Suite. All rights reserved.</div>
         </Container>

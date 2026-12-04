@@ -1,18 +1,49 @@
-# Hostinger / Apache — SPA + security basics for Vite React marketing site
+# Hostinger / Apache — SPA + agent-readable static surfaces
 Options -MultiViews
 RewriteEngine On
 
-# HTTPS (Hostinger usually terminates SSL; keep if available)
-# RewriteCond %{HTTPS} !=on
-# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Force types for agent files
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType text/markdown .md
+</IfModule>
 
-# Serve existing files/directories as-is
+<IfModule mod_headers.c>
+  <Files "llms.txt">
+    Header set Content-Type "text/plain; charset=utf-8"
+    Header set Cache-Control "public, max-age=3600"
+  </Files>
+  <Files "index.md">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header set Cache-Control "public, max-age=3600"
+  </Files>
+  <Files "index.html">
+    Header set Link "</llms.txt>; rel=\"llms-txt\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </Files>
+</IfModule>
+
+# Existing files/directories first
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# SPA fallback
-RewriteRule ^ index.html [L]
+# Agents requesting Markdown on homepage
+RewriteCond %{REQUEST_URI} ^/$ [OR]
+RewriteCond %{REQUEST_URI} ^/index\.html$
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^ /index.md [L]
+
+# Known public SPA routes → index.html (200)
+RewriteRule ^$ /index.html [L]
+RewriteRule ^(about|contact|privacy|terms|pricing|tools|login|register)/?$ /index.html [L]
+RewriteRule ^tools/[a-z0-9-]+/?$ /index.html [L]
+RewriteRule ^(forgot-password|reset-password)/?$ /index.html [L]
+
+# Authenticated app shell routes still need SPA entry (robots disallow; return app)
+RewriteRule ^(dashboard|store|generator|bulk-upload|title-generator|meta-generator|seo-audit|translator|schema-generator|image-optimizer|projects|history|settings|support|admin)(/.*)?$ /index.html [L]
+
+# Everything else → real 404
+RewriteRule ^ - [R=404,L]
 
 # Cache hashed assets
 <IfModule mod_headers.c>

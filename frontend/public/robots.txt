@@ -1,10 +1,15 @@
 ﻿User-agent: *
 Allow: /
+Allow: /about
+Allow: /contact
 Allow: /privacy
 Allow: /terms
 Allow: /pricing
+Allow: /tools
 Allow: /login
 Allow: /register
+Allow: /llms.txt
+Allow: /index.md
 
 Disallow: /dashboard
 Disallow: /admin
@@ -24,5 +29,7 @@ Disallow: /support
 Disallow: /forgot-password
 Disallow: /reset-password
 
-Sitemap: https://aiecommercesuite.com/sitemap.xml
+# How agents may use public content
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
+Sitemap: https://aiecommercesuite.com/sitemap.xml

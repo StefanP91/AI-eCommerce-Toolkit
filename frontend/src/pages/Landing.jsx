@@ -679,8 +679,11 @@ export default function Landing() {
             </div>
             <div className="landing-footer-links">
               <Link to="/tools">SEO tools</Link>
+              <Link to="/about">About</Link>
+              <Link to="/contact">Contact</Link>
               <Link to="/privacy">Privacy</Link>
               <Link to="/terms">Terms</Link>
+              <a href="mailto:hello@aiecommercesuite.com">hello@aiecommercesuite.com</a>
               <button type="button" className="btn btn-link p-0 landing-footer-link-btn" onClick={openLogin}>
                 Sign In
               </button>

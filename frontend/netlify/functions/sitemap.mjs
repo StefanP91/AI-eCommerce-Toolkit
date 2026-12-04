@@ -9,6 +9,8 @@ const PAGES = [
   { path: '/tools/bulk-product-seo-csv', changefreq: 'monthly', priority: '0.9' },
   { path: '/tools/ai-meta-title-generator', changefreq: 'monthly', priority: '0.9' },
   { path: '/tools/product-schema-generator', changefreq: 'monthly', priority: '0.9' },
+  { path: '/about', changefreq: 'monthly', priority: '0.7' },
+  { path: '/contact', changefreq: 'monthly', priority: '0.7' },
   { path: '/register', changefreq: 'monthly', priority: '0.9' },
   { path: '/login', changefreq: 'monthly', priority: '0.5' },
   { path: '/privacy', changefreq: 'yearly', priority: '0.3' },

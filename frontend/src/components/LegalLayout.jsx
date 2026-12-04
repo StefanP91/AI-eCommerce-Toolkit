@@ -17,9 +17,15 @@ export default function LegalLayout({ title, children }) {
 
       <hr className="my-4" />
       <p className="text-muted small mb-0 text-center">
+        <Link to="/about">About</Link>
+        {' · '}
+        <Link to="/contact">Contact</Link>
+        {' · '}
         <Link to="/privacy">Privacy Policy</Link>
         {' · '}
         <Link to="/terms">Terms of Service</Link>
+        {' · '}
+        <a href="mailto:hello@aiecommercesuite.com">hello@aiecommercesuite.com</a>
       </p>
     </Container>
   );
