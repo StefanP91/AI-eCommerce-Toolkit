@@ -47,6 +47,7 @@ RewriteRule ^$ /index.html [L]
 RewriteRule ^(about|contact|privacy|terms|pricing|tools|login|register)/?$ /index.html [L]
 RewriteRule ^tools/[a-z0-9-]+/?$ /index.html [L]
 RewriteRule ^(forgot-password|reset-password)/?$ /index.html [L]
+RewriteRule ^auth/google/callback/?$ /index.html [L]
 
 # Authenticated app shell routes
 RewriteRule ^(dashboard|store|generator|bulk-upload|title-generator|meta-generator|seo-audit|translator|schema-generator|image-optimizer|projects|history|settings|support|admin)(/.*)?$ /index.html [L]
