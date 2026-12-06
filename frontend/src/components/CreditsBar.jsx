@@ -1,12 +1,10 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ProgressBar, Button } from 'react-bootstrap';
-import { useLocation } from 'react-router-dom';
 import api from '../api/client';
 
 export default function CreditsBar({ collapsed = false }) {
   const [credits, setCredits] = useState(null);
-  const location = useLocation();
 
   const loadCredits = useCallback(() => {
     api.get('/credits').then((res) => setCredits(res.data)).catch(() => {});
@@ -14,7 +12,7 @@ export default function CreditsBar({ collapsed = false }) {
 
   useEffect(() => {
     loadCredits();
-  }, [loadCredits, location.pathname]);
+  }, [loadCredits]);
 
   useEffect(() => {
     window.addEventListener('credits-updated', loadCredits);
