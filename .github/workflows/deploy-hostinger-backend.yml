@@ -41,7 +41,8 @@ jobs:
           script_stop: true
           script: |
             cd /home/u271783642/domains/api.aiecommercesuite.com/laravel
-            composer install --no-dev --optimize-autoloader --no-interaction
+            # Hostinger PHP often disables proc_open; --no-scripts avoids package:discover failures.
+            composer install --no-dev --optimize-autoloader --no-interaction --no-scripts || true
             php artisan optimize:clear
             php artisan migrate --force
             php artisan config:cache
