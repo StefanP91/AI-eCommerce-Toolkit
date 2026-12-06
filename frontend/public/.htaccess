@@ -55,9 +55,12 @@ RewriteRule ^(dashboard|store|generator|bulk-upload|title-generator|meta-generat
 # Everything else → real 404
 RewriteRule ^ - [R=404,L]
 
-# Cache hashed assets
+# Cache hashed JS/CSS long-term. Keep images shorter so CDN cannot pin error responses.
 <IfModule mod_headers.c>
-  <FilesMatch "\.(js|css|png|jpg|jpeg|gif|svg|webp|woff2?)$">
+  <FilesMatch "\.(js|css|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|gif|svg|webp)$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
   </FilesMatch>
 </IfModule>

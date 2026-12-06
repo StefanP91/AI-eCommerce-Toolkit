@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ClientError;
 use App\Models\GenerationHistory;
 use App\Models\PageVisit;
 use App\Models\Product;
@@ -50,6 +51,8 @@ class AdminController extends Controller
                 'unknown_country' => $unknownVisits,
             ],
             'open_support_requests' => SupportRequest::where('status', 'open')->count(),
+            'client_errors_today' => ClientError::where('created_at', '>=', $today)->count(),
+            'client_errors_open' => ClientError::where('last_seen_at', '>=', now()->subDay())->count(),
         ]);
     }
 

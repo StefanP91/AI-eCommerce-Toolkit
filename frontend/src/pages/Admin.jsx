@@ -39,6 +39,7 @@ export default function Admin() {
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
   const [supportRequests, setSupportRequests] = useState([]);
+  const [clientErrors, setClientErrors] = useState([]);
   const [meta, setMeta] = useState({});
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -54,14 +55,16 @@ export default function Admin() {
     setLoading(true);
     setError('');
     try {
-      const [statsRes, usersRes, supportRes] = await Promise.all([
+      const [statsRes, usersRes, supportRes, errorsRes] = await Promise.all([
         api.get('/admin/stats'),
         api.get('/admin/users', { params: { page: pageNum, search: query || undefined } }),
         api.get('/admin/support'),
+        api.get('/admin/client-errors'),
       ]);
       setStats(statsRes.data);
       setUsers(usersRes.data.data);
       setSupportRequests(supportRes.data.data);
+      setClientErrors(errorsRes.data.data || []);
       setMeta({
         currentPage: usersRes.data.current_page,
         lastPage: usersRes.data.last_page,
@@ -202,6 +205,8 @@ export default function Admin() {
             ['Производи', stats.total_products],
             ['AI генерации', stats.total_generations],
             ['Open Support', stats.open_support_requests],
+            ['Client errors (24h)', stats.client_errors_open ?? 0],
+            ['Client errors today', stats.client_errors_today ?? 0],
           ].map(([label, value]) => (
             <Col key={label} sm={6} lg={4} xl={3}>
               <Card className="border-0 shadow-sm h-100">
@@ -214,6 +219,58 @@ export default function Admin() {
           ))}
         </Row>
       )}
+
+      <Card className="border-0 shadow-sm mb-4">
+        <Card.Header className="bg-white fw-semibold d-flex justify-content-between align-items-center">
+          <span>Client error log</span>
+          <Badge bg={clientErrors.length ? 'danger' : 'secondary'} className="fw-normal">
+            {clientErrors.length} recent
+          </Badge>
+        </Card.Header>
+        <Card.Body className="p-0">
+          <div className="table-responsive">
+            <Table hover className="mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th className="ps-3">Type</th>
+                  <th>Message</th>
+                  <th>Path</th>
+                  <th className="text-end">Count</th>
+                  <th className="text-end pe-3">Last seen</th>
+                </tr>
+              </thead>
+              <tbody>
+                {clientErrors.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="text-center text-muted py-4">
+                      No client errors logged yet.
+                    </td>
+                  </tr>
+                ) : (
+                  clientErrors.map((item) => (
+                    <tr key={item.id}>
+                      <td className="ps-3">
+                        <Badge bg="warning" text="dark">{item.type}</Badge>
+                      </td>
+                      <td style={{ maxWidth: 360 }}>
+                        <div className="text-truncate" title={item.message}>{item.message}</div>
+                        {item.source && (
+                          <small className="text-muted text-truncate d-block" title={item.source}>
+                            {item.source}
+                          </small>
+                        )}
+                      </td>
+                      <td><code className="small">{item.path || '—'}</code></td>
+                      <td className="text-end">{item.occurrences}</td>
+                      <td className="text-end pe-3 small">{formatDateTime(item.last_seen_at || item.created_at)}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </Table>
+          </div>
+        </Card.Body>
+      </Card>
 
       {visits && (
         <Card className="border-0 shadow-sm mb-4">

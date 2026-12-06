@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BulkUploadController;
+use App\Http\Controllers\Api\ClientErrorController;
 use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\CreditsController;
 use App\Http\Controllers\Api\DashboardController;
@@ -25,6 +26,7 @@ Route::get('/auth/google', [GoogleAuthController::class, 'redirect']);
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 Route::post('/auth/google/exchange', [GoogleAuthController::class, 'exchange']);
 Route::post('/analytics/visit', [AnalyticsController::class, 'track']);
+Route::post('/client-errors', [ClientErrorController::class, 'store']);
 Route::get('/auth/shopify/callback', [ShopifyAuthController::class, 'callback']);
 Route::post('/billing/webhook', [\App\Http\Controllers\Api\BillingController::class, 'webhook']);
 Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
@@ -91,6 +93,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/stats', [AdminController::class, 'stats']);
             Route::get('/users', [AdminController::class, 'users']);
             Route::get('/support', [AdminController::class, 'supportRequests']);
+            Route::get('/client-errors', [ClientErrorController::class, 'index']);
             Route::patch('/support/{supportRequest}', [AdminController::class, 'updateSupportRequest']);
             Route::patch('/users/{user}', [AdminController::class, 'updateUser']);
             Route::delete('/users/{user}', [AdminController::class, 'destroyUser']);

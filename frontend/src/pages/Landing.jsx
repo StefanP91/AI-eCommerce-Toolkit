@@ -13,17 +13,17 @@ import { usePageSeo } from '../utils/seo';
 
 const APP_SCREENSHOTS = [
   {
-    src: '/marketing/dashboard.png',
+    src: '/media/screenshots/dashboard.png',
     title: 'Dashboard',
     caption: 'Credits, recent work, and quick access to every SEO tool.',
   },
   {
-    src: '/marketing/generator.png',
+    src: '/media/screenshots/generator.png',
     title: 'AI Generator',
     caption: 'Generate titles, descriptions, meta fields, and FAQs in one flow.',
   },
   {
-    src: '/marketing/bulk-upload.png',
+    src: '/media/screenshots/bulk-upload.png',
     title: 'Bulk Upload',
     caption: 'Optimize many products from CSV or Excel, then download results.',
   },

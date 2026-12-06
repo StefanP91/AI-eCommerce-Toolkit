@@ -31,6 +31,34 @@ api.interceptors.response.use(
       return api.request(config);
     }
 
+    // Log hard failures (avoid recursion on the logger endpoint itself).
+    const requestUrl = String(config.url || '');
+    if (
+      status
+      && status >= 400
+      && !requestUrl.includes('/client-errors')
+      && (status === 429 || status >= 500)
+    ) {
+      try {
+        const payload = JSON.stringify({
+          type: 'api_error',
+          message: `API ${status}: ${config.method?.toUpperCase() || 'GET'} ${requestUrl}`,
+          source: requestUrl,
+          url: window.location.href.slice(0, 1000),
+          path: window.location.pathname.slice(0, 255),
+        });
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: 'application/json' });
+          navigator.sendBeacon(
+            `${api.defaults.baseURL}/client-errors`,
+            blob,
+          );
+        }
+      } catch {
+        // ignore
+      }
+    }
+
     if (status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');

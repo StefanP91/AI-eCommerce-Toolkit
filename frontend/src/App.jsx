@@ -37,6 +37,7 @@ import AiMetaTitleGenerator from './pages/tools/AiMetaTitleGenerator';
 import ProductSchemaGenerator from './pages/tools/ProductSchemaGenerator';
 import PageVisitTracker from './components/PageVisitTracker';
 import AnalyticsTracker from './components/AnalyticsTracker';
+import ClientErrorReporter from './components/ClientErrorReporter';
 
 export default function App() {
   return (
@@ -44,6 +45,7 @@ export default function App() {
       <BrowserRouter>
         <PageVisitTracker />
         <AnalyticsTracker />
+        <ClientErrorReporter />
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
