@@ -73,20 +73,23 @@ export default function GoogleAuthCallback() {
   };
 
   return (
-    <div className="d-flex align-items-center justify-content-center min-vh-100 px-3">
-      <div className="text-center" style={{ maxWidth: 420 }}>
-        <BrandLogo variant="light" className="brand-logo-auth mb-4" />
+    <div
+      className="d-flex align-items-center justify-content-center min-vh-100 px-3"
+      style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)' }}
+    >
+      <div className="text-center text-white" style={{ maxWidth: 420 }}>
+        <BrandLogo variant="dark" className="brand-logo-auth mb-4" />
         {error ? (
           <>
             <Alert variant="danger" className="text-start">{error}</Alert>
-            <button type="button" className="btn btn-primary" onClick={handleBack}>
+            <button type="button" className="btn btn-light" onClick={handleBack}>
               Back to sign in
             </button>
           </>
         ) : (
           <>
-            <Spinner animation="border" role="status" className="mb-3" />
-            <p className="text-muted mb-0">Finishing Google sign-in…</p>
+            <Spinner animation="border" role="status" className="mb-3" variant="light" />
+            <p className="mb-0 opacity-75">Finishing Google sign-in…</p>
           </>
         )}
       </div>

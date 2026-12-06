@@ -102,8 +102,23 @@
     </script>
   </head>
   <body>
+    <!-- Inline critical styles avoid FOUC: SEO fallback stays in HTML for crawlers, hidden for users. -->
+    <style>
+      html, body { margin: 0; background: #0f172a; }
+      #root > .seo-fallback {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
     <div id="root">
-      <main>
+      <main class="seo-fallback">
         <h1>AI Commerce Suite - AI Product Descriptions &amp; Ecommerce SEO Tools</h1>
         <p>
           Generate SEO product titles, descriptions, meta tags, translations, and schema for Shopify,
