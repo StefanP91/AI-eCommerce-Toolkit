@@ -8,7 +8,7 @@ export const BLOG_POSTS = [
     title: 'WooCommerce SEO for Product Pages: Titles, Descriptions, and Meta That Rank',
     description:
       'Improve WooCommerce product page SEO with clearer titles, stronger descriptions, and meta tags. Includes a free AI WooCommerce SEO tool you can try today.',
-    coverImage: '/blog/woocommerce-seo-product-pages.jpg',
+    coverImage: '/media/blog/woocommerce-seo-product-pages.jpg',
     coverAlt: 'Laptop showing a WooCommerce-style product editor for SEO optimization',
     date: '2026-12-06',
     updated: '2026-12-06',
@@ -52,7 +52,7 @@ export const BLOG_POSTS = [
       },
       {
         type: 'image',
-        src: '/blog/inline-woo-editor.jpg',
+        src: '/media/blog/inline-woo-editor.jpg',
         alt: 'WooCommerce-style product editor with SEO title and description fields highlighted',
         caption: 'Optimize the fields shoppers and Google actually see: title, description, and meta.',
       },
@@ -95,7 +95,7 @@ export const BLOG_POSTS = [
       },
       {
         type: 'image',
-        src: '/blog/inline-serp-snippet.jpg',
+        src: '/media/blog/inline-serp-snippet.jpg',
         alt: 'Search results style snippet showing a clear product title and meta description',
         caption: 'Meta title and description decide whether your WooCommerce page earns the click.',
       },
@@ -150,7 +150,7 @@ export const BLOG_POSTS = [
     title: 'AI Shopify Product Description Generator: How to Write SEO Listings Faster',
     description:
       'Learn how an AI Shopify product description generator helps you create SEO titles, descriptions, and meta tags faster — with a free tool you can try today.',
-    coverImage: '/blog/ai-shopify-product-description-generator.jpg',
+    coverImage: '/media/blog/ai-shopify-product-description-generator.jpg',
     coverAlt: 'Laptop showing an ecommerce product listing draft for Shopify SEO',
     date: '2026-12-06',
     updated: '2026-12-06',
@@ -193,7 +193,7 @@ export const BLOG_POSTS = [
       },
       {
         type: 'image',
-        src: '/blog/inline-before-after-copy.jpg',
+        src: '/media/blog/inline-before-after-copy.jpg',
         alt: 'Side-by-side product listing cards showing thin copy versus a fuller SEO product description',
         caption: 'Thin listings leave money on the table — structured SEO copy converts better.',
       },
@@ -211,7 +211,7 @@ export const BLOG_POSTS = [
       },
       {
         type: 'image',
-        src: '/blog/inline-product-phone.jpg',
+        src: '/media/blog/inline-product-phone.jpg',
         alt: 'Smartphone showing a Shopify-style product page with title and description fields',
         caption: 'Shopify buyers scan on mobile first — your description has to work in a small viewport.',
       },
@@ -242,7 +242,7 @@ export const BLOG_POSTS = [
       },
       {
         type: 'image',
-        src: '/blog/inline-seo-checklist.jpg',
+        src: '/media/blog/inline-seo-checklist.jpg',
         alt: 'Notebook and laptop on a desk used for reviewing ecommerce SEO product copy',
         caption: 'Use a short publish checklist so AI drafts stay accurate and on-brand.',
       },
