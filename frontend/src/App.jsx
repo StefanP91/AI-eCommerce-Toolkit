@@ -35,6 +35,8 @@ import WooCommerceSeoTool from './pages/tools/WooCommerceSeoTool';
 import BulkProductSeoCsv from './pages/tools/BulkProductSeoCsv';
 import AiMetaTitleGenerator from './pages/tools/AiMetaTitleGenerator';
 import ProductSchemaGenerator from './pages/tools/ProductSchemaGenerator';
+import BlogIndex from './pages/blog/BlogIndex';
+import BlogPost from './pages/blog/BlogPost';
 import PageVisitTracker from './components/PageVisitTracker';
 import AnalyticsTracker from './components/AnalyticsTracker';
 import ClientErrorReporter from './components/ClientErrorReporter';
@@ -66,6 +68,8 @@ export default function App() {
           <Route path="/tools/bulk-product-seo-csv" element={<BulkProductSeoCsv />} />
           <Route path="/tools/ai-meta-title-generator" element={<AiMetaTitleGenerator />} />
           <Route path="/tools/product-schema-generator" element={<ProductSchemaGenerator />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/" element={<Landing />} />
 
           <Route element={<DashboardLayout />}>

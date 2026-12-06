@@ -1,0 +1,292 @@
+/**
+ * Static blog posts for SEO guides.
+ * Add new posts here — newest first.
+ */
+export const BLOG_POSTS = [
+  {
+    slug: 'woocommerce-seo-product-pages',
+    title: 'WooCommerce SEO for Product Pages: Titles, Descriptions, and Meta That Rank',
+    description:
+      'Improve WooCommerce product page SEO with clearer titles, stronger descriptions, and meta tags. Includes a free AI WooCommerce SEO tool you can try today.',
+    coverImage: '/blog/woocommerce-seo-product-pages.jpg',
+    coverAlt: 'Laptop showing a WooCommerce-style product editor for SEO optimization',
+    date: '2026-12-06',
+    updated: '2026-12-06',
+    readMinutes: 8,
+    tags: ['WooCommerce', 'Product SEO', 'AI SEO'],
+    toolPath: '/tools/woocommerce-seo-tool',
+    toolLabel: 'Try the free WooCommerce SEO tool',
+    sections: [
+      {
+        type: 'p',
+        text: 'WooCommerce stores often lose organic traffic for a simple reason: product pages are thin. A short title, a few specs, and a generic meta description will not compete — even if the product itself is excellent. Strong WooCommerce SEO starts with better on-page copy.',
+      },
+      {
+        type: 'p',
+        text: 'This guide shows how to improve WooCommerce product titles, descriptions, and meta tags with a practical workflow. You can apply it manually or speed it up with an AI WooCommerce SEO tool.',
+      },
+      {
+        type: 'cta',
+      },
+      {
+        type: 'h2',
+        text: 'What Google evaluates on a WooCommerce product page',
+      },
+      {
+        type: 'p',
+        text: 'Search engines look for clear relevance and useful content. On a product page, that usually means:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'A specific product title that matches search intent',
+          'A description that explains benefits, use cases, and key specs',
+          'Unique meta title and meta description for the SERP snippet',
+          'Internal links from categories and related products',
+          'Clean structure that works on mobile',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'If many SKUs share near-identical copy, Google may treat them as low-value duplicates. Unique, useful descriptions help both rankings and conversion.',
+      },
+      {
+        type: 'image',
+        src: '/blog/inline-woo-editor.jpg',
+        alt: 'WooCommerce-style product editor with SEO title and description fields highlighted',
+        caption: 'Optimize the fields shoppers and Google actually see: title, description, and meta.',
+      },
+      {
+        type: 'h2',
+        text: 'How to write WooCommerce product titles that rank',
+      },
+      {
+        type: 'p',
+        text: 'A good WooCommerce title is readable for humans and specific for search. Put the primary keyword early, keep brand secondary when needed, and avoid stuffing.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Weak: “Blue Shirt - New Arrival”',
+          'Stronger: “Men’s Merino Wool Shirt — Breathable Travel Fit”',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Include attributes people search for (material, use case, size system) when they are truly part of the product identity.',
+      },
+      {
+        type: 'h2',
+        text: 'Product descriptions that convert and support SEO',
+      },
+      {
+        type: 'p',
+        text: 'Your description should do more than list specs. Lead with the outcome for the customer, then support it with proof points, materials, compatibility, and FAQs. For ecommerce SEO, the first 100–150 words matter most for scannability.',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Open with what the product is and who it is for',
+          'Explain 3–5 concrete benefits',
+          'Add key specs in a scannable block',
+          'Answer common objections in a short FAQ',
+          'Keep claims factual — no invented certifications',
+        ],
+      },
+      {
+        type: 'image',
+        src: '/blog/inline-serp-snippet.jpg',
+        alt: 'Search results style snippet showing a clear product title and meta description',
+        caption: 'Meta title and description decide whether your WooCommerce page earns the click.',
+      },
+      {
+        type: 'h2',
+        text: 'Meta titles and meta descriptions for WooCommerce',
+      },
+      {
+        type: 'p',
+        text: 'Many themes fall back to the product name alone. That wastes SERP space. Write a meta title that includes the main keyword plus a differentiator, and a meta description that invites the click with a clear benefit.',
+      },
+      {
+        type: 'p',
+        text: 'Aim for clarity over cleverness. If your page ranks but nobody clicks, the snippet is usually the problem.',
+      },
+      {
+        type: 'cta',
+      },
+      {
+        type: 'h2',
+        text: 'A fast AI workflow for WooCommerce SEO',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Pick an underperforming product or category',
+          'Gather product facts: materials, audience, differentiators',
+          'Generate title, description, meta tags, and keywords with AI',
+          'Edit for brand voice and accuracy',
+          'Paste into WooCommerce and review the mobile product page',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'AI Commerce Suite includes a free WooCommerce SEO tool that drafts these fields for you. Use it as a starting point, then keep a human review step before publish.',
+      },
+      {
+        type: 'h2',
+        text: 'Next step',
+      },
+      {
+        type: 'p',
+        text: 'Optimize your top 10 products first. Measure impressions and clicks in Search Console, then roll the same process across the rest of the catalog — or use bulk CSV workflows when you are ready to scale.',
+      },
+      {
+        type: 'cta',
+      },
+    ],
+  },
+  {
+    slug: 'ai-shopify-product-description-generator',
+    title: 'AI Shopify Product Description Generator: How to Write SEO Listings Faster',
+    description:
+      'Learn how an AI Shopify product description generator helps you create SEO titles, descriptions, and meta tags faster — with a free tool you can try today.',
+    coverImage: '/blog/ai-shopify-product-description-generator.jpg',
+    coverAlt: 'Laptop showing an ecommerce product listing draft for Shopify SEO',
+    date: '2026-12-06',
+    updated: '2026-12-06',
+    readMinutes: 7,
+    tags: ['Shopify', 'Product descriptions', 'AI SEO'],
+    toolPath: '/tools/shopify-product-description-generator',
+    toolLabel: 'Try the free Shopify AI description generator',
+    sections: [
+      {
+        type: 'p',
+        text: 'If you sell on Shopify, product descriptions are one of the highest-leverage SEO tasks on your store. Thin copy hurts rankings, conversion, and paid-ad quality scores. An AI Shopify product description generator helps you draft stronger listings in minutes — without rewriting every SKU by hand.',
+      },
+      {
+        type: 'p',
+        text: 'This guide covers what good Shopify product copy looks like, where AI helps most, and how to use a free AI product description generator for Shopify without sounding generic.',
+      },
+      {
+        type: 'cta',
+      },
+      {
+        type: 'h2',
+        text: 'What shoppers and Google need from a Shopify product description',
+      },
+      {
+        type: 'p',
+        text: 'A strong listing answers three questions quickly: what the product is, why it is better than alternatives, and whether it matches search intent. That usually means:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'A clear SEO product title with the main keyword near the front',
+          'A scannable description with benefits, not only specs',
+          'Meta title and meta description that earn the click in Google',
+          'Image alt text and FAQs that cover common objections',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Most catalogs fail on consistency. One product has a great story; the next has two sentences. AI helps you keep quality consistent across the catalog.',
+      },
+      {
+        type: 'image',
+        src: '/blog/inline-before-after-copy.jpg',
+        alt: 'Side-by-side product listing cards showing thin copy versus a fuller SEO product description',
+        caption: 'Thin listings leave money on the table — structured SEO copy converts better.',
+      },
+      {
+        type: 'h2',
+        text: 'Why sellers search for an AI product description generator for Shopify',
+      },
+      {
+        type: 'p',
+        text: 'Search Console data for ecommerce SEO tools shows the same intent again and again: people want an AI tool for Shopify product descriptions. They are not looking for a generic writing app. They want output shaped for Shopify fields — title, body HTML, SEO title, and meta description.',
+      },
+      {
+        type: 'p',
+        text: 'That is why a dedicated Shopify AI description generator usually outperforms a blank ChatGPT prompt: the workflow already knows the fields you need to paste into the admin.',
+      },
+      {
+        type: 'image',
+        src: '/blog/inline-product-phone.jpg',
+        alt: 'Smartphone showing a Shopify-style product page with title and description fields',
+        caption: 'Shopify buyers scan on mobile first — your description has to work in a small viewport.',
+      },
+      {
+        type: 'h2',
+        text: 'How to use an AI Shopify product description generator well',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Start with the real product: name, materials, audience, and differentiators.',
+          'Add the primary keyword customers would type (for example “wool runner sneakers”).',
+          'Generate a full draft: title, description, meta tags, bullets, and FAQs.',
+          'Edit for brand voice — remove fluff, keep unique proof points.',
+          'Paste into Shopify and check mobile preview before publishing.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'AI should draft. You should approve. The best results come from a human pass that keeps facts accurate and brand tone consistent.',
+      },
+      {
+        type: 'cta',
+      },
+      {
+        type: 'h2',
+        text: 'Ecommerce product description generator checklist',
+      },
+      {
+        type: 'image',
+        src: '/blog/inline-seo-checklist.jpg',
+        alt: 'Notebook and laptop on a desk used for reviewing ecommerce SEO product copy',
+        caption: 'Use a short publish checklist so AI drafts stay accurate and on-brand.',
+      },
+      {
+        type: 'p',
+        text: 'Before you publish, run this quick checklist on every AI-generated listing:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Primary keyword appears naturally in the title and first paragraph',
+          'Benefits come before dense technical specs',
+          'Meta title stays readable (roughly under 60 characters)',
+          'Meta description invites the click without hype spam',
+          'No invented claims, warranties, or certifications',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'Free vs generic AI writing tools',
+      },
+      {
+        type: 'p',
+        text: 'A general chatbot can write copy, but an ecommerce product description generator built for Shopify saves steps. You get structured fields ready for your theme, plus SEO extras like FAQs and alt text. If you manage dozens or hundreds of SKUs, those minutes compound fast.',
+      },
+      {
+        type: 'p',
+        text: 'AI Commerce Suite includes a free Shopify product description generator you can try without a credit card — then upgrade when you need bulk CSV workflows or higher limits.',
+      },
+      {
+        type: 'h2',
+        text: 'Next step',
+      },
+      {
+        type: 'p',
+        text: 'Pick one underperforming Shopify product, generate a full SEO listing, and compare conversion or ranking signals after a week. Then roll the same process across your best sellers.',
+      },
+      {
+        type: 'cta',
+      },
+    ],
+  },
+];
+
+export function getBlogPost(slug) {
+  return BLOG_POSTS.find((post) => post.slug === slug) || null;
+}

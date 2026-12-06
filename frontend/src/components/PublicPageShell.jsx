@@ -18,6 +18,7 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
             <Nav className="ms-auto align-items-lg-center gap-lg-2">
               <Nav.Link as={Link} to="/">Home</Nav.Link>
               <Nav.Link as={Link} to="/tools">SEO Tools</Nav.Link>
+              <Nav.Link as={Link} to="/blog">Blog</Nav.Link>
               <Nav.Link as={Link} to="/pricing">Pricing</Nav.Link>
               {user ? (
                 <Button as={Link} to="/dashboard" variant="primary" size="sm" className="ms-lg-2">
@@ -44,6 +45,7 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
         <Container style={{ maxWidth }} className="small text-muted">
           <div className="d-flex flex-wrap justify-content-center gap-3 mb-2">
             <Link to="/about">About</Link>
+            <Link to="/blog">Blog</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

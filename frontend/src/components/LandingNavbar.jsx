@@ -41,6 +41,7 @@ export default function LandingNavbar({ onOpenLogin, onOpenRegister }) {
             <Nav.Link href="#seo-tools" onClick={closeMenu}>SEO Tools</Nav.Link>
             <Nav.Link href="#use-cases" onClick={closeMenu}>Who it&apos;s for</Nav.Link>
             <Nav.Link href="#faq" onClick={closeMenu}>FAQ</Nav.Link>
+            <Nav.Link as={Link} to="/blog" onClick={closeMenu}>Blog</Nav.Link>
             <Nav.Link as={Link} to="/pricing" onClick={closeMenu}>Pricing</Nav.Link>
             {user ? (
               <Button as={Link} to="/dashboard" variant="primary" size="sm" className="ms-lg-2" onClick={closeMenu}>

@@ -679,6 +679,7 @@ export default function Landing() {
             </div>
             <div className="landing-footer-links">
               <Link to="/tools">SEO tools</Link>
+              <Link to="/blog">Blog</Link>
               <Link to="/about">About</Link>
               <Link to="/contact">Contact</Link>
               <Link to="/privacy">Privacy</Link>

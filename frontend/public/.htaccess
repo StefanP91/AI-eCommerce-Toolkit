@@ -44,8 +44,9 @@ RewriteRule ^ - [L]
 RewriteRule ^$ /index.html [L]
 
 # Known public SPA routes → index.html (200)
-RewriteRule ^(about|contact|privacy|terms|pricing|tools|login|register)/?$ /index.html [L]
+RewriteRule ^(about|contact|privacy|terms|pricing|tools|blog|login|register)/?$ /index.html [L]
 RewriteRule ^tools/[a-z0-9-]+/?$ /index.html [L]
+RewriteRule ^blog/[a-z0-9-]+/?$ /index.html [L]
 RewriteRule ^(forgot-password|reset-password)/?$ /index.html [L]
 RewriteRule ^auth/google/callback/?$ /index.html [L]
 
