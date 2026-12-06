@@ -1,6 +1,14 @@
 ﻿import LegalLayout from '../components/LegalLayout';
+import { usePageSeo } from '../utils/seo';
 
 export default function PrivacyPolicy() {
+  usePageSeo({
+    title: 'Privacy Policy | AI Commerce Suite',
+    description:
+      'Privacy Policy for AI Commerce Suite web SaaS and Shopify app — how we collect, use, and protect your data.',
+    path: '/privacy',
+  });
+
   return (
     <LegalLayout title="Privacy Policy">
       <p>

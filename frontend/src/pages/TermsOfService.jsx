@@ -1,6 +1,14 @@
 ﻿import LegalLayout from '../components/LegalLayout';
+import { usePageSeo } from '../utils/seo';
 
 export default function TermsOfService() {
+  usePageSeo({
+    title: 'Terms of Service | AI Commerce Suite',
+    description:
+      'Terms of Service for AI Commerce Suite — accounts, billing, acceptable use, and Shopify app terms.',
+    path: '/terms',
+  });
+
   return (
     <LegalLayout title="Terms of Service">
       <p>
