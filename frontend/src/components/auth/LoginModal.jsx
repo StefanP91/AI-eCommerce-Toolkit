@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Modal, Form, Button, Alert } from 'react-bootstrap';
 import { useAuth } from '../../context/AuthContext';
 import BrandLogo from '../BrandLogo';
+import GoogleSignInButton from './GoogleSignInButton';
 
 export default function LoginModal({ show, onHide, onSwitchToRegister }) {
   const { login } = useAuth();
@@ -42,6 +43,12 @@ export default function LoginModal({ show, onHide, onSwitchToRegister }) {
         </div>
 
         {error && <Alert variant="danger">{error}</Alert>}
+
+        <GoogleSignInButton disabled={loading} />
+
+        <div className="auth-divider my-3">
+          <span>or</span>
+        </div>
 
         <Form onSubmit={handleSubmit}>
           <Form.Group className="mb-3">

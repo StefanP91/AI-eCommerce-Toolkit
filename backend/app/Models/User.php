@@ -24,6 +24,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $fillable = [
         'name',
         'email',
+        'google_id',
         'password',
         'plan',
         'role',
@@ -35,6 +36,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'ai_generations_today',
         'ai_generations_date',
         'last_login_at',
+        'email_verified_at',
     ];
 
     /**
@@ -45,6 +47,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $hidden = [
         'password',
         'remember_token',
+        'google_id',
     ];
 
     /**

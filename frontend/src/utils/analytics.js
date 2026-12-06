@@ -74,6 +74,10 @@ export function trackSignUp(method = 'email', plan = 'free') {
   trackEvent('sign_up', { method, plan });
 }
 
+export function trackLogin(method = 'email') {
+  trackEvent('login', { method });
+}
+
 export function trackBeginCheckout(plan = 'pro', value = 19, currency = 'USD') {
   trackEvent('begin_checkout', {
     currency,

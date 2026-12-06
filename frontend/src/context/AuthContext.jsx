@@ -51,6 +51,14 @@ export function AuthProvider({ children }) {
     return res.data;
   };
 
+  const completeGoogleLogin = useCallback(async (code) => {
+    const res = await api.post('/auth/google/exchange', { code });
+    localStorage.setItem('token', res.data.token);
+    localStorage.setItem('user', JSON.stringify(res.data.user));
+    setUser(res.data.user);
+    return res.data;
+  }, []);
+
   const logout = async () => {
     try {
       await api.post('/logout');
@@ -70,7 +78,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, setUser, refreshUser }}>
+    <AuthContext.Provider value={{ user, loading, login, register, completeGoogleLogin, logout, setUser, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

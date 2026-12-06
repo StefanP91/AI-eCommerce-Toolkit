@@ -4,6 +4,7 @@ import { Modal, Form, Button, Alert, Badge } from 'react-bootstrap';
 import { useAuth } from '../../context/AuthContext';
 import { PLANS } from '../../constants/plans';
 import BrandLogo from '../BrandLogo';
+import GoogleSignInButton from './GoogleSignInButton';
 import { trackSignUp } from '../../utils/analytics';
 
 export default function RegisterModal({ show, onHide, onSwitchToLogin, initialPlan = 'free' }) {
@@ -59,36 +60,42 @@ export default function RegisterModal({ show, onHide, onSwitchToLogin, initialPl
 
         {error && <Alert variant="danger">{error}</Alert>}
 
-        <Form onSubmit={handleSubmit}>
-          <Form.Group className="mb-4">
-            <Form.Label className="fw-semibold">Choose your plan</Form.Label>
-            <div className="auth-plan-picker">
-              {Object.values(PLANS).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`auth-plan-option${plan === item.id ? ' auth-plan-option-active' : ''}`}
-                  onClick={() => setPlan(item.id)}
-                >
-                  <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <strong>{item.name}</strong>
-                    {item.popular && <Badge bg="primary">Popular</Badge>}
-                  </div>
-                  <div className="auth-plan-price mb-2">
-                    {item.price === 0 ? '$0' : `$${item.price}`}
-                    {item.price > 0 && <span className="text-muted"> / {item.period}</span>}
-                  </div>
-                  <p className="text-muted small mb-0">{item.description}</p>
-                </button>
-              ))}
-            </div>
-            {plan === 'pro' && (
-              <Form.Text className="text-muted">
-                After signup, confirm your email — then you can continue to Pro checkout from Pricing.
-              </Form.Text>
-            )}
-          </Form.Group>
+        <Form.Group className="mb-4">
+          <Form.Label className="fw-semibold">Choose your plan</Form.Label>
+          <div className="auth-plan-picker">
+            {Object.values(PLANS).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`auth-plan-option${plan === item.id ? ' auth-plan-option-active' : ''}`}
+                onClick={() => setPlan(item.id)}
+              >
+                <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <strong>{item.name}</strong>
+                  {item.popular && <Badge bg="primary">Popular</Badge>}
+                </div>
+                <div className="auth-plan-price mb-2">
+                  {item.price === 0 ? '$0' : `$${item.price}`}
+                  {item.price > 0 && <span className="text-muted"> / {item.period}</span>}
+                </div>
+                <p className="text-muted small mb-0">{item.description}</p>
+              </button>
+            ))}
+          </div>
+          {plan === 'pro' && (
+            <Form.Text className="text-muted">
+              After signup, confirm your email — then you can continue to Pro checkout from Pricing.
+            </Form.Text>
+          )}
+        </Form.Group>
 
+        <GoogleSignInButton plan={plan} disabled={loading} />
+
+        <div className="auth-divider my-3">
+          <span>or</span>
+        </div>
+
+        <Form onSubmit={handleSubmit}>
           <Form.Group className="mb-3">
             <Form.Label>Name</Form.Label>
             <Form.Control name="name" value={form.name} onChange={handleChange} required />
