@@ -4,6 +4,119 @@
  */
 export const BLOG_POSTS = [
   {
+    slug: 'ai-meta-title-generator-ecommerce',
+    title: 'AI Meta Title Generator for Ecommerce: Write Titles That Earn the Click',
+    description:
+      'Learn how to write ecommerce meta titles that rank and get clicks — plus a free AI meta title generator workflow you can use today.',
+    coverImage: '/media/blog/ai-meta-title-generator.jpg',
+    coverAlt: 'Laptop on a desk showing a search results style meta title snippet for ecommerce SEO',
+    date: '2026-12-06',
+    updated: '2026-12-06',
+    readMinutes: 6,
+    tags: ['Meta titles', 'Ecommerce SEO', 'AI SEO'],
+    toolPath: '/tools/ai-meta-title-generator',
+    toolLabel: 'Try the free AI meta title generator',
+    sections: [
+      {
+        type: 'p',
+        text: 'Ranking is only half the battle. If your product or category shows up in Google with a weak meta title, shoppers scroll past it. An AI meta title generator helps you draft clearer, click-worthy titles faster — without rewriting every SKU by hand.',
+      },
+      {
+        type: 'p',
+        text: 'This guide covers what makes a strong ecommerce meta title, common mistakes that kill CTR, and a simple AI workflow you can reuse across Shopify, WooCommerce, and other stores.',
+      },
+      {
+        type: 'cta',
+      },
+      {
+        type: 'h2',
+        text: 'Why meta titles matter more than most store owners think',
+      },
+      {
+        type: 'p',
+        text: 'Your meta title is the blue link people see in search results. It signals relevance to Google and decides whether a shopper clicks. Two pages can rank in the same position — the clearer title usually wins more traffic.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Primary keyword near the front',
+          'A real differentiator (material, use case, audience, or benefit)',
+          'Readable length — roughly under 60 characters',
+          'No keyword stuffing or ALL CAPS spam',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'Weak vs strong ecommerce meta titles',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Weak: “Blue Shoes | Our Store”',
+          'Stronger: “Men’s Trail Running Shoes — Waterproof Grip”',
+          'Weak: “Buy Product Online Cheap Best Price”',
+          'Stronger: “Organic Cotton Baby Onesie — Soft Everyday Fit”',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The stronger versions tell shoppers what the product is and why it matters — in one glance.',
+      },
+      {
+        type: 'image',
+        src: '/media/blog/inline-meta-title-checklist.jpg',
+        alt: 'Notebook checklist next to a laptop used for reviewing ecommerce meta titles',
+        caption: 'Keep a short publish checklist so AI-drafted titles stay clear and on-brand.',
+      },
+      {
+        type: 'h2',
+        text: 'How to use an AI meta title generator well',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Start with the real product: name, audience, and one differentiator.',
+          'Add the primary keyword a shopper would type.',
+          'Generate 2–3 title options with AI.',
+          'Pick the clearest option — not the longest.',
+          'Paste into your store SEO fields and preview the SERP snippet.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'AI should draft options. You choose the one that sounds like your brand and matches the page.',
+      },
+      {
+        type: 'cta',
+      },
+      {
+        type: 'h2',
+        text: 'Quick checklist before you publish',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Keyword appears naturally near the start',
+          'Title describes this exact product or category',
+          'No duplicate titles across similar SKUs',
+          'No invented discounts, ratings, or claims',
+          'Looks good truncated on mobile',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'Next step',
+      },
+      {
+        type: 'p',
+        text: 'Rewrite meta titles for your top 10 traffic pages first. Track CTR in Search Console for a week, then roll the same process across the rest of the catalog — or speed it up with a free AI meta title generator.',
+      },
+      {
+        type: 'cta',
+      },
+    ],
+  },
+  {
     slug: 'woocommerce-seo-product-pages',
     title: 'WooCommerce SEO for Product Pages: Titles, Descriptions, and Meta That Rank',
     description:
