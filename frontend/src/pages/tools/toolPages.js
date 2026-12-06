@@ -22,12 +22,12 @@ export const TOOL_PAGES = {
   shopify: {
     path: TOOL_PATHS.shopify,
     breadcrumb: 'Shopify Product Description Generator',
-    h1: 'Shopify Product Description Generator',
-    title: 'Shopify Product Description Generator (AI) - AI Commerce Suite',
+    h1: 'AI Shopify Product Description Generator',
+    title: 'AI Shopify Product Description Generator (Free) | AI Commerce Suite',
     description:
-      'Generate SEO-optimized Shopify product descriptions, titles, meta tags, and FAQs in seconds. Free AI product description generator for Shopify sellers.',
+      'Free AI tool for Shopify product descriptions. Generate SEO ecommerce product titles, descriptions, meta tags, and FAQs in seconds — built for Shopify sellers.',
     intro:
-      'Stop rewriting the same thin Shopify listings by hand. Generate SEO-ready product titles, descriptions, meta tags, and FAQs with AI - then paste them into your store in minutes.',
+      'Looking for an AI product description generator for Shopify? Create SEO-ready titles, descriptions, meta tags, and FAQs in seconds — then paste them into your store.',
     benefits: [
       'SEO product titles tuned for Shopify search and Google',
       'Long-form descriptions and short blurbs ready to paste',
@@ -275,9 +275,9 @@ export const TOOL_PAGES = {
     path: TOOL_PATHS.schema,
     breadcrumb: 'Product Schema Generator',
     h1: 'Product Schema Markup Generator (JSON-LD)',
-    title: 'Product Schema Generator - JSON-LD for Ecommerce SEO | AI Commerce Suite',
+    title: 'JSON-LD Product Schema Generator (Free) | AI Commerce Suite',
     description:
-      'Generate Product schema markup (JSON-LD) for ecommerce SEO. Free product schema generator for richer Google search results.',
+      'Free JSON-LD product schema generator for ecommerce SEO. Create Product schema markup for Shopify, WooCommerce, and custom shops.',
     intro:
       'Missing Product schema can hide rich result opportunities. Generate clean JSON-LD product schema markup you can paste into Shopify, WooCommerce, or your theme for better structured data coverage.',
     benefits: [
