@@ -26,17 +26,30 @@ function upsertLink(rel, href) {
   el.setAttribute('href', href);
 }
 
+function removeMeta(attr, key) {
+  document.head.querySelector(`meta[${attr}="${key}"]`)?.remove();
+}
+
 /**
  * Set document title + meta/OG/canonical for the current public page.
  * Restores homepage defaults on unmount so SPA navigations do not leak tags.
  */
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 
-export function usePageSeo({ title, description, path, image = DEFAULT_OG_IMAGE }) {
+export function usePageSeo({
+  title,
+  description,
+  path,
+  image = DEFAULT_OG_IMAGE,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+} = {}) {
   useEffect(() => {
     const fullTitle = title || DEFAULT_TITLE;
     const fullDescription = description || DEFAULT_DESCRIPTION;
     const canonical = `${SITE_ORIGIN}${path || '/'}`;
+    const ogType = type === 'article' ? 'article' : 'website';
 
     document.title = fullTitle;
     upsertMeta('name', 'description', fullDescription);
@@ -48,7 +61,15 @@ export function usePageSeo({ title, description, path, image = DEFAULT_OG_IMAGE 
     upsertMeta('property', 'og:image', image);
     upsertMeta('property', 'og:image:width', '1200');
     upsertMeta('property', 'og:image:height', '630');
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:type', ogType);
+
+    if (ogType === 'article') {
+      if (publishedTime) upsertMeta('property', 'article:published_time', publishedTime);
+      if (modifiedTime) upsertMeta('property', 'article:modified_time', modifiedTime);
+    } else {
+      removeMeta('property', 'article:published_time');
+      removeMeta('property', 'article:modified_time');
+    }
 
     upsertMeta('name', 'twitter:title', fullTitle);
     upsertMeta('name', 'twitter:description', fullDescription);
@@ -64,9 +85,14 @@ export function usePageSeo({ title, description, path, image = DEFAULT_OG_IMAGE 
       upsertMeta('property', 'og:image', DEFAULT_OG_IMAGE);
       upsertMeta('property', 'og:image:width', '1200');
       upsertMeta('property', 'og:image:height', '630');
+      upsertMeta('property', 'og:type', 'website');
+      removeMeta('property', 'article:published_time');
+      removeMeta('property', 'article:modified_time');
       upsertMeta('name', 'twitter:title', DEFAULT_TITLE);
       upsertMeta('name', 'twitter:description', DEFAULT_DESCRIPTION);
       upsertMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     };
-  }, [title, description, path, image]);
+  }, [title, description, path, image, type, publishedTime, modifiedTime]);
 }
+
+export { SITE_ORIGIN };

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Button } from 'react-bootstrap';
 import PublicPageShell from '../../components/PublicPageShell';
-import { usePageSeo } from '../../utils/seo';
+import { usePageSeo, SITE_ORIGIN } from '../../utils/seo';
 import { getBlogPost } from '../../content/blogPosts';
 
 function formatDate(value) {
@@ -19,7 +19,7 @@ function PostCta({ post }) {
     <aside className="blog-cta my-4">
       <p className="fw-semibold mb-2">{post.toolLabel || 'Try the free tool'}</p>
       <p className="small text-muted mb-3">
-        Generate SEO-ready Shopify titles, descriptions, and meta tags in seconds.
+        Generate SEO-ready product titles, descriptions, and meta tags in seconds.
       </p>
       <Button as={Link} to={post.toolPath} variant="primary">
         Open free tool
@@ -67,52 +67,90 @@ function renderSection(section, post, index) {
   return null;
 }
 
+function upsertJsonLd(id, data) {
+  let script = document.getElementById(id);
+  if (!script) {
+    script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = id;
+    document.head.appendChild(script);
+  }
+  script.text = JSON.stringify(data);
+  return script;
+}
+
 export default function BlogPost() {
   const { slug } = useParams();
   const post = getBlogPost(slug);
+  const postUrl = post ? `${SITE_ORIGIN}/blog/${post.slug}` : `${SITE_ORIGIN}/blog`;
 
   usePageSeo({
     title: post ? `${post.title} | AI Commerce Suite` : 'Article not found',
     description: post?.description,
     path: post ? `/blog/${post.slug}` : '/blog',
-    image: post?.coverImage ? `https://aiecommercesuite.com${post.coverImage}` : undefined,
+    image: post?.coverImage ? `${SITE_ORIGIN}${post.coverImage}` : undefined,
+    type: 'article',
+    publishedTime: post?.date,
+    modifiedTime: post?.updated || post?.date,
   });
 
   useEffect(() => {
     if (!post) return undefined;
 
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'blog-article-jsonld';
-    script.text = JSON.stringify({
+    const articleScript = upsertJsonLd('blog-article-jsonld', {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: post.title,
       description: post.description,
-      image: post.coverImage ? `https://aiecommercesuite.com${post.coverImage}` : undefined,
+      image: post.coverImage ? `${SITE_ORIGIN}${post.coverImage}` : undefined,
       datePublished: post.date,
       dateModified: post.updated || post.date,
       author: {
         '@type': 'Organization',
         name: 'AI Commerce Suite',
-        url: 'https://aiecommercesuite.com',
+        url: SITE_ORIGIN,
       },
       publisher: {
         '@type': 'Organization',
         name: 'AI Commerce Suite',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://aiecommercesuite.com/logo.png',
+          url: `${SITE_ORIGIN}/logo.png`,
         },
       },
-      mainEntityOfPage: `https://aiecommercesuite.com/blog/${post.slug}`,
+      mainEntityOfPage: postUrl,
     });
-    document.head.appendChild(script);
+
+    const breadcrumbScript = upsertJsonLd('blog-breadcrumb-jsonld', {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: SITE_ORIGIN,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Blog',
+          item: `${SITE_ORIGIN}/blog`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: post.title,
+          item: postUrl,
+        },
+      ],
+    });
 
     return () => {
-      script.remove();
+      articleScript.remove();
+      breadcrumbScript.remove();
     };
-  }, [post]);
+  }, [post, postUrl]);
 
   if (!post) {
     return <Navigate to="/blog" replace />;
@@ -121,6 +159,8 @@ export default function BlogPost() {
   return (
     <PublicPageShell maxWidth={760}>
       <nav className="small mb-3" aria-label="Breadcrumb">
+        <Link to="/">Home</Link>
+        <span className="text-muted mx-2">/</span>
         <Link to="/blog">Blog</Link>
         <span className="text-muted mx-2">/</span>
         <span className="text-muted">{post.tags?.[0] || 'Guide'}</span>

@@ -11,7 +11,11 @@ export default function AnalyticsTracker() {
 
   useEffect(() => {
     const path = `${location.pathname}${location.search}`;
-    trackPageView(path);
+    // Wait a tick so page-specific usePageSeo can set document.title first.
+    const timer = window.setTimeout(() => {
+      trackPageView(path, document.title);
+    }, 50);
+    return () => window.clearTimeout(timer);
   }, [location.pathname, location.search]);
 
   return null;

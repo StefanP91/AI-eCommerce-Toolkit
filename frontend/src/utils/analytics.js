@@ -54,11 +54,21 @@ export function trackPageView(path, title = document.title) {
   }
   if (typeof window.gtag !== 'function') return;
 
-  window.gtag('event', 'page_view', {
-    page_path: path,
+  const cleanPath = String(path || '/');
+  const params = {
+    page_path: cleanPath,
     page_title: title,
-    page_location: `${window.location.origin}${path}`,
-  });
+    page_location: `${window.location.origin}${cleanPath}`,
+  };
+
+  // Helps filter blog traffic in GA4 Reports → Pages and screens / Explorations.
+  if (cleanPath === '/blog' || cleanPath.startsWith('/blog/')) {
+    params.content_group = 'Blog';
+  } else if (cleanPath === '/tools' || cleanPath.startsWith('/tools/')) {
+    params.content_group = 'SEO Tools';
+  }
+
+  window.gtag('event', 'page_view', params);
 }
 
 export function trackEvent(name, params = {}) {

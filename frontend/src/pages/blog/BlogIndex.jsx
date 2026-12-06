@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from 'react-bootstrap';
 import PublicPageShell from '../../components/PublicPageShell';
-import { usePageSeo } from '../../utils/seo';
+import { usePageSeo, SITE_ORIGIN } from '../../utils/seo';
 import { BLOG_POSTS } from '../../content/blogPosts';
 
 const PAGE_SIZE = 5;
@@ -25,6 +25,32 @@ export default function BlogIndex() {
       'Guides on product descriptions, AI SEO tools, meta titles, schema markup, and catalog optimization for Shopify, WooCommerce, and other ecommerce platforms.',
     path: '/blog',
   });
+
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'blog-index-jsonld';
+    script.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: SITE_ORIGIN,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Blog',
+          item: `${SITE_ORIGIN}/blog`,
+        },
+      ],
+    });
+    document.head.appendChild(script);
+    return () => script.remove();
+  }, []);
 
   const totalPages = Math.max(1, Math.ceil(BLOG_POSTS.length / PAGE_SIZE));
   const page = Math.min(requestedPage, totalPages);
