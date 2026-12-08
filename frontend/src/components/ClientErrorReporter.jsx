@@ -7,7 +7,19 @@ function reportKey(payload) {
   return `${payload.type}|${payload.message}|${payload.path || ''}|${payload.source || ''}`;
 }
 
+function shouldIgnore(payload) {
+  const haystack = `${payload.message || ''} ${payload.source || ''}`.toLowerCase();
+  // Ad blockers / privacy tools routinely block analytics — not actionable site bugs.
+  return (
+    haystack.includes('googletagmanager.com')
+    || haystack.includes('google-analytics.com')
+    || haystack.includes('gtag/js')
+  );
+}
+
 function reportError(payload) {
+  if (shouldIgnore(payload)) return;
+
   const key = reportKey(payload);
   if (recentKeys.has(key)) return;
   recentKeys.add(key);
