@@ -1,0 +1,29 @@
+# AI Commerce Suite
+
+> AI product SEO toolkit for Shopify, WooCommerce, and custom shops. Generate titles, descriptions, meta tags, translations, and schema — free plan, no credit card.
+
+## Product
+
+- [Home](https://aiecommercesuite.com/): Marketing homepage and free sample demo
+- [Pricing](https://aiecommercesuite.com/pricing): Free and Pro plans
+- [SEO Tools](https://aiecommercesuite.com/tools): Free SEO tool landing pages
+
+## Tools
+
+- [Shopify Product Description Generator](https://aiecommercesuite.com/tools/shopify-product-description-generator)
+- [WooCommerce SEO Tool](https://aiecommercesuite.com/tools/woocommerce-seo-tool)
+- [Bulk Product SEO CSV](https://aiecommercesuite.com/tools/bulk-product-seo-csv)
+- [AI Meta Title Generator](https://aiecommercesuite.com/tools/ai-meta-title-generator)
+- [Product Schema Generator](https://aiecommercesuite.com/tools/product-schema-generator)
+
+## Company
+
+- [About](https://aiecommercesuite.com/about): Who we are and what we build
+- [Contact](https://aiecommercesuite.com/contact): Email hello@aiecommercesuite.com
+- [Privacy Policy](https://aiecommercesuite.com/privacy)
+- [Terms of Service](https://aiecommercesuite.com/terms)
+
+## Optional
+
+- [Product Hunt](https://www.producthunt.com/posts/ai-commerce-suite)
+- [X / Twitter](https://x.com/AICommerceSuite)
