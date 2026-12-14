@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Container, Navbar, Nav, Button } from 'react-bootstrap';
+import { Container, Navbar, Nav, NavDropdown, Button } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import BrandLogo from './BrandLogo';
 
@@ -33,16 +33,35 @@ export default function LandingNavbar({ onOpenLogin, onOpenRegister }) {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="landing-nav" />
         <Navbar.Collapse id="landing-nav">
-          <Nav className="ms-auto align-items-lg-center gap-lg-2">
-            <Nav.Link href="#before-after" onClick={closeMenu}>Before & After</Nav.Link>
-            <Nav.Link href="#try-demo" onClick={closeMenu}>Try demo</Nav.Link>
-            <Nav.Link href="#inside-app" onClick={closeMenu}>Inside app</Nav.Link>
-            <Nav.Link href="#features" onClick={closeMenu}>Features</Nav.Link>
+          <Nav className="ms-auto align-items-lg-center gap-lg-1">
+            <NavDropdown
+              title="Explore"
+              id="landing-explore-dropdown"
+              menuVariant="dark"
+              className="landing-nav-dropdown"
+            >
+              <NavDropdown.Item href="#before-after" onClick={closeMenu}>
+                Before &amp; After
+              </NavDropdown.Item>
+              <NavDropdown.Item href="#try-demo" onClick={closeMenu}>
+                Try demo
+              </NavDropdown.Item>
+              <NavDropdown.Item href="#inside-app" onClick={closeMenu}>
+                Inside app
+              </NavDropdown.Item>
+              <NavDropdown.Item href="#features" onClick={closeMenu}>
+                Features
+              </NavDropdown.Item>
+              <NavDropdown.Item href="#use-cases" onClick={closeMenu}>
+                Who it&apos;s for
+              </NavDropdown.Item>
+            </NavDropdown>
+
             <Nav.Link href="#seo-tools" onClick={closeMenu}>SEO Tools</Nav.Link>
-            <Nav.Link href="#use-cases" onClick={closeMenu}>Who it&apos;s for</Nav.Link>
             <Nav.Link href="#faq" onClick={closeMenu}>FAQ</Nav.Link>
             <Nav.Link as={Link} to="/blog" onClick={closeMenu}>Blog</Nav.Link>
             <Nav.Link as={Link} to="/pricing" onClick={closeMenu}>Pricing</Nav.Link>
+
             {user ? (
               <Button as={Link} to="/dashboard" variant="primary" size="sm" className="ms-lg-2" onClick={closeMenu}>
                 Go to Dashboard

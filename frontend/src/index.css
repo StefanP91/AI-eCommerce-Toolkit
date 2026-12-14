@@ -300,6 +300,35 @@ body {
   color: #fff !important;
 }
 
+.landing-navbar .landing-nav-dropdown .dropdown-toggle {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.landing-navbar .landing-nav-dropdown .dropdown-toggle:hover,
+.landing-navbar .landing-nav-dropdown .dropdown-toggle:focus,
+.landing-navbar .landing-nav-dropdown.show .dropdown-toggle {
+  color: #fff !important;
+}
+
+.landing-navbar .landing-nav-dropdown .dropdown-menu {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  padding: 0.4rem;
+  min-width: 11.5rem;
+}
+
+.landing-navbar .landing-nav-dropdown .dropdown-item {
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.landing-navbar .landing-nav-dropdown .dropdown-item:hover,
+.landing-navbar .landing-nav-dropdown .dropdown-item:focus {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
 .landing-hero {
   background: transparent;
   color: inherit;
