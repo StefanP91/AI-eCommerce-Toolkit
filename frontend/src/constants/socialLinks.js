@@ -15,6 +15,6 @@ export const SOCIAL_LINKS = [
   {
     id: 'facebook',
     label: 'Facebook',
-    href: 'https://www.facebook.com/aiecommercesuite',
+    href: 'https://www.facebook.com/profile.php?id=61597563510995',
   },
 ];
