@@ -14,9 +14,15 @@
   </url>
   <url>
     <loc>https://aiecommercesuite.com/blog</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://aiecommercesuite.com/blog/woocommerce-product-seo-checklist</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
   </url>
   <url>
     <loc>https://aiecommercesuite.com/blog/ai-meta-title-generator-ecommerce</loc>

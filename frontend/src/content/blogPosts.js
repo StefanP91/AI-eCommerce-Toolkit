@@ -4,6 +4,121 @@
  */
 export const BLOG_POSTS = [
   {
+    slug: 'woocommerce-product-seo-checklist',
+    title: 'WooCommerce Product SEO: Checklist to Rank and Convert Product Pages',
+    description:
+      'A practical WooCommerce product SEO checklist for titles, descriptions, meta tags, images, and internal links — plus a free AI WooCommerce SEO tool.',
+    coverImage: '/media/blog/woocommerce-product-seo-checklist.jpg',
+    coverAlt: 'Laptop on a desk showing a WooCommerce product page SEO checklist workflow',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    readMinutes: 8,
+    tags: ['WooCommerce', 'Product SEO', 'Ecommerce SEO'],
+    toolPath: '/tools/woocommerce-seo-tool',
+    toolLabel: 'Try the free WooCommerce SEO tool',
+    sections: [
+      {
+        type: 'p',
+        text: 'If you searched for WooCommerce product SEO, you already know the problem: product pages look fine in the admin, but Google barely shows them — or shows them with zero clicks. SEO for WooCommerce products is less about plugins and more about clear, unique on-page content.',
+      },
+      {
+        type: 'p',
+        text: 'This checklist covers the fields that matter most on a WooCommerce product page: title, description, meta tags, images, and internal links. Use it on your top sellers first, then roll it across the catalog.',
+      },
+      {
+        type: 'cta',
+      },
+      {
+        type: 'h2',
+        text: 'What WooCommerce product SEO actually means',
+      },
+      {
+        type: 'p',
+        text: 'WooCommerce product SEO is the work of making each product page easy to understand for shoppers and search engines. Google needs a specific topic, useful copy, and a unique SERP snippet. Shoppers need benefits, proof, and scannable details.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'A product title that matches how people search',
+          'A unique description (not manufacturer boilerplate only)',
+          'Meta title and meta description written for the click',
+          'Image alt text that describes the product',
+          'Internal links from categories and related products',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'WooCommerce product SEO checklist',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Pick one underperforming product from Search Console or Analytics',
+          'Rewrite the product title with the primary keyword near the front',
+          'Expand the short and long description with benefits, specs, and FAQs',
+          'Write a unique meta title and meta description',
+          'Add descriptive image alt text for the main gallery images',
+          'Link to the product from the category page and 1–2 related products',
+          'Check mobile layout before publishing',
+        ],
+      },
+      {
+        type: 'image',
+        src: '/media/blog/inline-woocommerce-product-seo.jpg',
+        alt: 'Desk with an SEO checklist next to a laptop open on a product editor',
+        caption: 'Run the same checklist on every priority SKU so SEO for WooCommerce products stays consistent.',
+      },
+      {
+        type: 'h2',
+        text: 'Titles and descriptions that support rankings',
+      },
+      {
+        type: 'p',
+        text: 'Weak titles are vague (“Blue Jacket”). Stronger titles include searchable attributes (“Men’s Waterproof Hiking Jacket — Packable”). For descriptions, lead with who the product is for and what outcome it delivers, then list specs. Avoid copying the same paragraph across variants.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Weak: “Cotton T-Shirt - New”',
+          'Stronger: “Organic Cotton Crew Neck T-Shirt — Soft Everyday Fit”',
+          'Weak meta: “Buy product online”',
+          'Stronger meta: “Organic cotton tee for daily wear — free size guide”',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'Speed up WooCommerce product SEO with AI',
+      },
+      {
+        type: 'p',
+        text: 'Manual rewrites work, but catalogs take time. An AI WooCommerce SEO workflow can draft title, description, meta tags, and keywords from your product facts. Edit for brand voice and accuracy, then paste into WooCommerce.',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Collect product facts: materials, audience, differentiators',
+          'Generate SEO fields with an AI WooCommerce SEO tool',
+          'Remove fluff and invented claims',
+          'Publish and track impressions/CTR in Search Console',
+        ],
+      },
+      {
+        type: 'cta',
+      },
+      {
+        type: 'h2',
+        text: 'Next step',
+      },
+      {
+        type: 'p',
+        text: 'Optimize your top 10 WooCommerce products this week using the checklist above. Measure Search Console impressions for “woocommerce product seo” style queries that match your niche, then expand to the rest of the catalog — or use the free WooCommerce SEO tool to draft faster.',
+      },
+      {
+        type: 'cta',
+      },
+    ],
+  },
+  {
     slug: 'ai-meta-title-generator-ecommerce',
     title: 'AI Meta Title Generator for Ecommerce: Write Titles That Earn the Click',
     description:
