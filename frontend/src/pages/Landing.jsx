@@ -8,6 +8,7 @@ import BeforeAfterCompare from '../components/BeforeAfterCompare';
 import LandingTryDemo from '../components/LandingTryDemo';
 import LoginModal from '../components/auth/LoginModal';
 import RegisterModal from '../components/auth/RegisterModal';
+import SocialLinks from '../components/SocialLinks';
 import { TOOL_INDEX } from './tools/toolPages';
 import { usePageSeo } from '../utils/seo';
 
@@ -690,6 +691,7 @@ export default function Landing() {
               </button>
             </div>
           </div>
+          <SocialLinks className="landing-footer-social" />
           <div className="landing-footer-copyright">
             © {new Date().getFullYear()} AI Commerce Suite. All rights reserved.
           </div>

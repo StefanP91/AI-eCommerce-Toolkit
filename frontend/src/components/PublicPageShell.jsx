@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Container, Navbar, Nav, Button } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import BrandLogo from './BrandLogo';
+import SocialLinks from './SocialLinks';
 
 export default function PublicPageShell({ children, maxWidth = 960 }) {
   const { user } = useAuth();
@@ -53,6 +54,7 @@ export default function PublicPageShell({ children, maxWidth = 960 }) {
             <Link to="/tools">SEO tools</Link>
             <a href="mailto:hello@aiecommercesuite.com">hello@aiecommercesuite.com</a>
           </div>
+          <SocialLinks className="justify-content-center mb-2" />
           <div className="text-center">© {new Date().getFullYear()} AI Commerce Suite. All rights reserved.</div>
         </Container>
       </footer>

@@ -623,6 +623,38 @@ body {
   margin-top: 0.9rem;
 }
 
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.social-links a {
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.landing-footer-social {
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.landing-footer-social a {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.landing-footer-social a:hover {
+  color: #fff;
+}
+
+.public-page-shell .social-links a {
+  color: inherit;
+}
+
+.public-page-shell .social-links a:hover {
+  color: var(--bs-primary);
+}
+
 @media (max-width: 767.98px) {
   .landing-page {
     --landing-navbar-height: 68px;
