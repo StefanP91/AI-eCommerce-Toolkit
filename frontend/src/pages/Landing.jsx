@@ -674,24 +674,30 @@ export default function Landing() {
       <footer className="landing-footer">
         <Container>
           <div className="landing-footer-top">
-            <div className="d-flex align-items-center gap-2 text-white-50">
+            <div className="landing-footer-brand">
               <img src="/favicon.png" alt="" width={28} height={28} aria-hidden="true" />
               <span>AI Commerce Suite</span>
             </div>
-            <div className="landing-footer-links">
-              <Link to="/tools">SEO tools</Link>
-              <Link to="/blog">Blog</Link>
-              <Link to="/about">About</Link>
-              <Link to="/contact">Contact</Link>
-              <Link to="/privacy">Privacy</Link>
-              <Link to="/terms">Terms</Link>
-              <a href="mailto:hello@aiecommercesuite.com">hello@aiecommercesuite.com</a>
-              <button type="button" className="btn btn-link p-0 landing-footer-link-btn" onClick={openLogin}>
-                Sign In
-              </button>
-            </div>
+            <SocialLinks className="landing-footer-social" />
           </div>
-          <SocialLinks className="landing-footer-social" />
+
+          <nav className="landing-footer-links" aria-label="Footer">
+            <Link to="/tools">SEO tools</Link>
+            <Link to="/blog">Blog</Link>
+            <Link to="/about">About</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+          </nav>
+
+          <div className="landing-footer-meta">
+            <a href="mailto:hello@aiecommercesuite.com">hello@aiecommercesuite.com</a>
+            <span className="landing-footer-dot" aria-hidden="true">·</span>
+            <button type="button" className="landing-footer-link-btn" onClick={openLogin}>
+              Sign In
+            </button>
+          </div>
+
           <div className="landing-footer-copyright">
             © {new Date().getFullYear()} AI Commerce Suite. All rights reserved.
           </div>

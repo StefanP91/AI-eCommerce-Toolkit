@@ -582,7 +582,7 @@ body {
 
 .landing-footer {
   background: #12121f;
-  padding: 1.5rem 0;
+  padding: 2rem 0 1.75rem;
 }
 
 .landing-footer-top {
@@ -590,15 +590,29 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.landing-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .landing-footer-links {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .landing-footer-links a {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.62);
   text-decoration: none;
   font-size: 0.9rem;
 }
@@ -607,20 +621,40 @@ body {
   color: #fff;
 }
 
-.landing-footer-link-btn {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.9rem;
+.landing-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.65rem;
+  margin-top: 0.95rem;
 }
 
+.landing-footer-meta a,
+.landing-footer-link-btn {
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  font-size: 0.88rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.landing-footer-meta a:hover,
 .landing-footer-link-btn:hover {
   color: #fff;
 }
 
+.landing-footer-dot {
+  color: rgba(255, 255, 255, 0.35);
+}
+
 .landing-footer-copyright {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.82rem;
   text-align: center;
-  margin-top: 0.9rem;
+  margin-top: 1rem;
 }
 
 .social-links {
@@ -658,7 +692,8 @@ body {
 }
 
 .landing-footer-social {
-  margin-top: 1rem;
+  margin-top: 0;
+  justify-content: flex-end;
 }
 
 .landing-footer-social .social-links-label {
@@ -797,22 +832,29 @@ body {
     flex-direction: column;
     justify-content: center;
     text-align: center;
-    gap: 1rem;
+    gap: 0.85rem;
+  }
+
+  .landing-footer-brand {
+    justify-content: center;
+  }
+
+  .landing-footer-social {
+    justify-content: center;
   }
 
   .landing-footer-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem 0.25rem;
+    gap: 0.25rem 0.35rem;
   }
 
   .landing-footer-links a,
+  .landing-footer-meta a,
   .landing-footer-link-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 0.35rem 0.85rem;
+    padding: 0.35rem 0.75rem;
   }
 
   .ba-compare-mobile {
