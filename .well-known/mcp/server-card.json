@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "aiecommercesuite.com",
+    "title": "AI Commerce Suite",
+    "version": "1.0.0"
+  },
+  "description": "AI Commerce Suite does not currently expose a live MCP tool endpoint. Use the website, llms.txt, and public docs for product discovery.",
+  "iconUrl": "https://aiecommercesuite.com/logo.png",
+  "documentationUrl": "https://aiecommercesuite.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://aiecommercesuite.com/llms.txt"
+  },
+  "capabilities": {
+    "resources": {},
+    "tools": {},
+    "prompts": {}
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "instructions": "Prefer https://aiecommercesuite.com/llms.txt and https://aiecommercesuite.com/index.md for agent-readable product info. Contact: hello@aiecommercesuite.com"
+}
