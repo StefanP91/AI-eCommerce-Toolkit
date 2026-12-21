@@ -26,6 +26,10 @@ class ClientErrorController extends Controller
             'stack' => ['nullable', 'string', 'max:5000'],
         ]);
 
+        if ($this->shouldIgnore($request, $validated)) {
+            return response()->json(['ok' => true, 'ignored' => true]);
+        }
+
         $visitorHash = $geo->visitorHash($request);
         $throttleKey = 'client_error_throttle:'.$visitorHash;
         $count = (int) Cache::get($throttleKey, 0);
@@ -80,6 +84,20 @@ class ClientErrorController extends Controller
             ->paginate(30);
 
         return response()->json($errors);
+    }
+
+    private function shouldIgnore(Request $request, array $validated): bool
+    {
+        $ua = strtolower((string) $request->userAgent());
+        if (preg_match('/bot|crawl|spider|slurp|ahrefs|semrush|mj12|dotbot|bytespider|petalbot|facebookexternalhit/', $ua)) {
+            return true;
+        }
+
+        $haystack = strtolower(($validated['message'] ?? '').' '.($validated['source'] ?? ''));
+
+        return str_contains($haystack, 'googletagmanager.com')
+            || str_contains($haystack, 'google-analytics.com')
+            || str_contains($haystack, 'gtag/js');
     }
 
     private function resolveUser(Request $request): ?User

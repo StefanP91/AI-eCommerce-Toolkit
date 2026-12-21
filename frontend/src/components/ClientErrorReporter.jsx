@@ -2,12 +2,21 @@ import { useEffect } from 'react';
 import api from '../api/client';
 
 const recentKeys = new Set();
+let pageUnloading = false;
 
 function reportKey(payload) {
   return `${payload.type}|${payload.message}|${payload.path || ''}|${payload.source || ''}`;
 }
 
+function isBotUserAgent() {
+  return /bot|crawl|spider|slurp|ahrefs|semrush|mj12|dotbot|bytespider|petalbot|facebookexternalhit/i.test(
+    navigator.userAgent || '',
+  );
+}
+
 function shouldIgnore(payload) {
+  if (isBotUserAgent() || pageUnloading) return true;
+
   const haystack = `${payload.message || ''} ${payload.source || ''}`.toLowerCase();
   // Ad blockers / privacy tools routinely block analytics — not actionable site bugs.
   return (
@@ -40,15 +49,26 @@ function reportError(payload) {
 
 export default function ClientErrorReporter() {
   useEffect(() => {
+    const markUnloading = () => {
+      pageUnloading = true;
+    };
+    window.addEventListener('pagehide', markUnloading);
+    window.addEventListener('beforeunload', markUnloading);
+
     const onError = (event) => {
       const target = event.target;
       if (target && target !== window && (target.tagName === 'IMG' || target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
         const src = target.src || target.href || '';
-        reportError({
-          type: 'resource_error',
-          message: `Failed to load ${target.tagName.toLowerCase()}: ${src || '(unknown)'}`,
-          source: src || null,
-        });
+        // Wait a tick: aborted navigations and crawlers fire img errors even when files are fine.
+        window.setTimeout(() => {
+          if (pageUnloading || !target.isConnected) return;
+          if (target.tagName === 'IMG' && target.naturalWidth > 0) return;
+          reportError({
+            type: 'resource_error',
+            message: `Failed to load ${target.tagName.toLowerCase()}: ${src || '(unknown)'}`,
+            source: src || null,
+          });
+        }, 800);
         return;
       }
 
@@ -77,6 +97,8 @@ export default function ClientErrorReporter() {
     window.addEventListener('error', onError, true);
     window.addEventListener('unhandledrejection', onRejection);
     return () => {
+      window.removeEventListener('pagehide', markUnloading);
+      window.removeEventListener('beforeunload', markUnloading);
       window.removeEventListener('error', onError, true);
       window.removeEventListener('unhandledrejection', onRejection);
     };
